@@ -59,9 +59,83 @@
     details > summary { list-style: none; }
     details > summary::-webkit-details-marker { display: none; }
     details[open] .faq-icon { transform: rotate(45deg); }
+    .private-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: grid;
+      place-items: center;
+      padding: 1.25rem;
+      background: #1A1918;
+    }
+    .private-gate-card {
+      width: min(100%, 22rem);
+      border-radius: 1rem;
+      background: #FFFFFF;
+      padding: 2rem;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+    .private-gate-error { color: #B91C1C; }
+    .hidden { display: none; }
+    body.authenticated .private-gate { display: none; }
+    body:not(.authenticated) #pageShell { visibility: hidden; }
   </style>
 </head>
 <body class="overflow-x-hidden selection:bg-accent selection:text-white">
+  <div id="privateGate" class="private-gate" role="dialog" aria-modal="true" aria-labelledby="privateGateTitle">
+    <form id="privateGateForm" class="private-gate-card">
+      <p class="text-sm font-medium text-accent mb-1">พื้นที่ส่วนตัว</p>
+      <h2 id="privateGateTitle" class="text-2xl font-bold text-ink mb-5">กรุณาใส่รหัสผ่าน</h2>
+      <input id="privatePassword" type="password" autocomplete="current-password"
+        class="w-full rounded-xl border border-borderline bg-canvas px-4 py-3 text-ink outline-none focus:border-accent"
+        placeholder="รหัสผ่าน" required>
+      <p id="privateGateError" class="private-gate-error text-sm mt-2 hidden">รหัสผ่านไม่ถูกต้อง</p>
+      <button type="submit"
+        class="mt-5 w-full rounded-xl bg-accent px-4 py-3 font-semibold text-white transition hover:bg-accentHover">
+        เข้าใช้งาน
+      </button>
+    </form>
+  </div>
+  <script>
+    (() => {
+      const passwordHash = 'f72893e815e62335de4b5db00f5df0f0893a766b881bcb4901adc5400556f5d2';
+      const gate = document.getElementById('privateGate');
+      const form = document.getElementById('privateGateForm');
+      const input = document.getElementById('privatePassword');
+      const error = document.getElementById('privateGateError');
+
+      async function hashPassword(value) {
+        const bytes = new TextEncoder().encode(value);
+        const digest = await crypto.subtle.digest('SHA-256', bytes);
+        return Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('');
+      }
+
+      async function unlock() {
+        if (await hashPassword(input.value) === passwordHash) {
+          sessionStorage.setItem('privateUnlocked', 'true');
+          document.body.classList.add('authenticated');
+          gate.setAttribute('aria-hidden', 'true');
+          input.value = '';
+          return;
+        }
+        error.classList.remove('hidden');
+        input.select();
+      }
+
+      if (sessionStorage.getItem('privateUnlocked') === 'true') {
+        document.body.classList.add('authenticated');
+        gate.setAttribute('aria-hidden', 'true');
+      } else {
+        window.setTimeout(() => input.focus(), 100);
+      }
+
+      form.addEventListener('submit', async event => {
+        event.preventDefault();
+        await unlock();
+      });
+    })();
+  </script>
+  <div id="pageShell">
 
   <!-- Minimal Floating Navigation -->
   <header class="sticky top-0 z-40 bg-canvas/90 backdrop-blur-md border-b border-borderline">

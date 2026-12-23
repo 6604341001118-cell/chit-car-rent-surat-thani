@@ -80,83 +80,10 @@
             from { opacity: 0; transform: translateY(8px); }
             to { opacity: 1; transform: translateY(0); }
         }
-        .private-gate {
-            position: fixed;
-            inset: 0;
-            z-index: 9999;
-            display: grid;
-            place-items: center;
-            padding: 1.25rem;
-            background: #0f172a;
-        }
-        .private-gate-card {
-            width: min(100%, 22rem);
-            border-radius: 1rem;
-            background: #fff;
-            padding: 2rem;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
-        }
-        .private-gate-error { color: #b91c1c; }
         .hidden { display: none; }
-        body.authenticated .private-gate { display: none; }
-        body:not(.authenticated) #app-shell { visibility: hidden; }
     </style>
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased flex flex-col min-h-screen">
-    <div id="privateGate" class="private-gate" role="dialog" aria-modal="true" aria-labelledby="privateGateTitle">
-        <form id="privateGateForm" class="private-gate-card">
-            <p class="text-sm font-medium text-orange-600 mb-1">พื้นที่ส่วนตัว</p>
-            <h2 id="privateGateTitle" class="text-2xl font-bold text-slate-900 mb-5">กรุณาใส่รหัสผ่าน</h2>
-            <input id="privatePassword" type="password" autocomplete="current-password"
-                class="w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-slate-900 outline-none focus:border-orange-500"
-                placeholder="รหัสผ่าน" required>
-            <p id="privateGateError" class="private-gate-error text-sm mt-2 hidden">รหัสผ่านไม่ถูกต้อง</p>
-            <button type="submit"
-                class="mt-5 w-full rounded-xl bg-orange-500 px-4 py-3 font-semibold text-white transition hover:bg-orange-600">
-                เข้าใช้งาน
-            </button>
-        </form>
-    </div>
-    <script>
-        (() => {
-            const passwordHash = 'f72893e815e62335de4b5db00f5df0f0893a766b881bcb4901adc5400556f5d2';
-            const gate = document.getElementById('privateGate');
-            const form = document.getElementById('privateGateForm');
-            const input = document.getElementById('privatePassword');
-            const error = document.getElementById('privateGateError');
-
-            async function hashPassword(value) {
-                const bytes = new TextEncoder().encode(value);
-                const digest = await crypto.subtle.digest('SHA-256', bytes);
-                return Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('');
-            }
-
-            async function unlock() {
-                if (await hashPassword(input.value) === passwordHash) {
-                    sessionStorage.setItem('privateUnlocked', 'true');
-                    document.body.classList.add('authenticated');
-                    gate.setAttribute('aria-hidden', 'true');
-                    input.value = '';
-                    return;
-                }
-                error.classList.remove('hidden');
-                input.select();
-            }
-
-            if (sessionStorage.getItem('privateUnlocked') === 'true') {
-                document.body.classList.add('authenticated');
-                gate.setAttribute('aria-hidden', 'true');
-            } else {
-                window.setTimeout(() => input.focus(), 100);
-            }
-
-            form.addEventListener('submit', async event => {
-                event.preventDefault();
-                await unlock();
-            });
-        })();
-    </script>
-    <div id="app-shell">
 
     <!-- Navbar -->
     <header class="bg-navy-900 text-white sticky top-0 z-40 shadow-lg border-b border-slate-800">
@@ -936,8 +863,6 @@
     <div id="toast" class="fixed top-24 left-1/2 transform -translate-x-1/2 z-50 hidden bg-navy-900 text-white px-5 py-3 rounded-xl shadow-2xl border border-slate-700 text-sm font-medium flex items-center space-x-2.5 max-w-[90vw]">
         <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-400"></i>
         <span id="toast-msg">ข้อความแจ้งเตือน</span>
-    </div>
-
     </div>
 
     <!-- Application JavaScript -->

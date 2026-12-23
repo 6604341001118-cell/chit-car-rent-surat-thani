@@ -1,726 +1,1459 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>ชิตรถเช่าสุราษฎร์ธานี — รถเช่าขับเองและพร้อมคนขับ สนามบินสุราษฎร์</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"Noto Sans Thai"', 'sans-serif'],
-          },
-          colors: {
-            paper: '#FFFFFF',
-            canvas: '#F5F4F0',
-            ink: '#1A1918',
-            muted: '#52504C',
-            linegreen: '#06C755',
-            accent: '#C2410C',
-            accentHover: '#9A3412',
-            borderline: '#E4E2DC',
-          }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SiamDrive Car Rental - บริการรถเช่าคุณภาพ มาตรฐานระดับมืออาชีพ</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Prompt -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Prompt', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            800: '#1e293b',
+                            900: '#0f172a',
+                            950: '#020617',
+                        },
+                        brand: {
+                            orange: '#f97316',
+                            orangeHover: '#ea580c',
+                            blue: '#1e3a8a',
+                        }
+                    }
+                }
+            }
         }
-      }
-    }
-  </script>
-  <style>
-    html { scroll-behavior: smooth; }
-    body {
-      background-color: #F5F4F0;
-      color: #1A1918;
-      font-size: 16px;
-      line-height: 1.7;
-      -webkit-font-smoothing: antialiased;
-    }
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-    * { -webkit-tap-highlight-color: transparent; }
-    @media (max-width: 640px) {
-      input, select, button { font-size: 16px !important; }
-      body { padding-bottom: env(safe-area-inset-bottom); }
-    }
-    .safe-bottom { padding-bottom: max(0.75rem, env(safe-area-inset-bottom)); }
-    input[type="date"], select {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 100%;
-      max-width: 100%;
-      min-width: 0;
-      display: block;
-      box-sizing: border-box;
-      min-height: 46px;
-    }
-    details > summary { list-style: none; }
-    details > summary::-webkit-details-marker { display: none; }
-    details[open] .faq-icon { transform: rotate(45deg); }
-    .private-gate {
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-      display: grid;
-      place-items: center;
-      padding: 1.25rem;
-      background: #1A1918;
-    }
-    .private-gate-card {
-      width: min(100%, 22rem);
-      border-radius: 1rem;
-      background: #FFFFFF;
-      padding: 2rem;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
-    }
-    .private-gate-error { color: #B91C1C; }
-    .hidden { display: none; }
-    body.authenticated .private-gate { display: none; }
-    body:not(.authenticated) #pageShell { visibility: hidden; }
-  </style>
+    </script>
+    <style>
+        body {
+            font-family: 'Prompt', sans-serif;
+            scroll-behavior: smooth;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        /* Accordion transition */
+        .accordion-content {
+            transition: max-height 0.3s ease-out, opacity 0.3s ease-out;
+            max-height: 0;
+            overflow: hidden;
+            opacity: 0;
+        }
+        .accordion-item.active .accordion-content {
+            max-height: 500px;
+            opacity: 1;
+        }
+        .accordion-item.active .accordion-icon {
+            transform: rotate(180deg);
+        }
+        .accordion-icon {
+            transition: transform 0.3s ease;
+        }
+        /* Fade in animation for pages */
+        .page-section {
+            animation: fadeIn 0.35s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .private-gate {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            display: grid;
+            place-items: center;
+            padding: 1.25rem;
+            background: #0f172a;
+        }
+        .private-gate-card {
+            width: min(100%, 22rem);
+            border-radius: 1rem;
+            background: #fff;
+            padding: 2rem;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+        }
+        .private-gate-error { color: #b91c1c; }
+        .hidden { display: none; }
+        body.authenticated .private-gate { display: none; }
+        body:not(.authenticated) #app-shell { visibility: hidden; }
+    </style>
 </head>
-<body class="overflow-x-hidden selection:bg-accent selection:text-white">
-  <div id="privateGate" class="private-gate" role="dialog" aria-modal="true" aria-labelledby="privateGateTitle">
-    <form id="privateGateForm" class="private-gate-card">
-      <p class="text-sm font-medium text-accent mb-1">พื้นที่ส่วนตัว</p>
-      <h2 id="privateGateTitle" class="text-2xl font-bold text-ink mb-5">กรุณาใส่รหัสผ่าน</h2>
-      <input id="privatePassword" type="password" autocomplete="current-password"
-        class="w-full rounded-xl border border-borderline bg-canvas px-4 py-3 text-ink outline-none focus:border-accent"
-        placeholder="รหัสผ่าน" required>
-      <p id="privateGateError" class="private-gate-error text-sm mt-2 hidden">รหัสผ่านไม่ถูกต้อง</p>
-      <button type="submit"
-        class="mt-5 w-full rounded-xl bg-accent px-4 py-3 font-semibold text-white transition hover:bg-accentHover">
-        เข้าใช้งาน
-      </button>
-    </form>
-  </div>
-  <script>
-    (() => {
-      const passwordHash = 'f72893e815e62335de4b5db00f5df0f0893a766b881bcb4901adc5400556f5d2';
-      const gate = document.getElementById('privateGate');
-      const form = document.getElementById('privateGateForm');
-      const input = document.getElementById('privatePassword');
-      const error = document.getElementById('privateGateError');
-
-      async function hashPassword(value) {
-        const bytes = new TextEncoder().encode(value);
-        const digest = await crypto.subtle.digest('SHA-256', bytes);
-        return Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('');
-      }
-
-      async function unlock() {
-        if (await hashPassword(input.value) === passwordHash) {
-          sessionStorage.setItem('privateUnlocked', 'true');
-          document.body.classList.add('authenticated');
-          gate.setAttribute('aria-hidden', 'true');
-          input.value = '';
-          return;
-        }
-        error.classList.remove('hidden');
-        input.select();
-      }
-
-      if (sessionStorage.getItem('privateUnlocked') === 'true') {
-        document.body.classList.add('authenticated');
-        gate.setAttribute('aria-hidden', 'true');
-      } else {
-        window.setTimeout(() => input.focus(), 100);
-      }
-
-      form.addEventListener('submit', async event => {
-        event.preventDefault();
-        await unlock();
-      });
-    })();
-  </script>
-  <div id="pageShell">
-
-  <!-- Minimal Floating Navigation -->
-  <header class="sticky top-0 z-40 bg-canvas/90 backdrop-blur-md border-b border-borderline">
-    <div class="max-w-7xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between">
-      <a href="#" class="flex items-center gap-2.5">
-        <span class="w-2.5 h-2.5 rounded-full bg-accent"></span>
-        <span class="font-bold text-lg tracking-tight text-ink">ชิตรถเช่า</span>
-        <span class="hidden sm:inline text-sm text-muted border-l border-borderline pl-2.5">สุราษฎร์ธานี</span>
-      </a>
-
-      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-muted">
-        <a href="#fleet" class="hover:text-ink transition">รถทั้งหมด</a>
-        <a href="#process" class="hover:text-ink transition">ขั้นตอนรับรถ</a>
-        <a href="#driver" class="hover:text-ink transition">เช่าพร้อมคนขับ</a>
-        <a href="#faq" class="hover:text-ink transition">คำถามพบบ่อย</a>
-      </nav>
-
-      <div class="flex items-center gap-3">
-        <a href="tel:0630896596" class="hidden sm:inline-block text-sm font-medium text-ink hover:text-accent transition">
-          063-089-6596
-        </a>
-        <a href="https://line.me/ti/p/~kolahon" target="_blank" class="bg-ink hover:bg-accent text-white text-sm font-medium px-4 py-2 rounded-full transition">
-          ทักไลน์จองรถ
-        </a>
-        <button id="mobileMenuBtn" aria-label="เมนู" class="md:hidden w-9 h-9 flex items-center justify-center rounded-full border border-borderline bg-white text-ink">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 17h16"/>
-          </svg>
-        </button>
-      </div>
-    </div>
-
-    <!-- Mobile Menu -->
-    <div id="mobileMenu" class="hidden md:hidden bg-white border-b border-borderline px-5 py-4 space-y-1">
-      <a href="#fleet" class="mobile-link block py-2.5 text-base font-medium text-ink border-b border-borderline/60">รถทั้งหมดและราคา</a>
-      <a href="#process" class="mobile-link block py-2.5 text-base font-medium text-ink border-b border-borderline/60">ขั้นตอน & เงื่อนไขการเช่า</a>
-      <a href="#driver" class="mobile-link block py-2.5 text-base font-medium text-ink border-b border-borderline/60">บริการเช่าพร้อมคนขับ</a>
-      <a href="#faq" class="mobile-link block py-2.5 text-base font-medium text-ink border-b border-borderline/60">คำถามที่พบบ่อย</a>
-      <a href="#contact" class="mobile-link block py-2.5 text-base font-medium text-ink">แผนที่ & ติดต่อร้าน</a>
-    </div>
-  </header>
-
-  <!-- Full-Bleed Editorial Hero -->
-  <section class="relative bg-ink text-white overflow-hidden">
-    <div class="absolute inset-0">
-      <img src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=1800&q=80" alt="ขับรถเที่ยวสุราษฎร์ธานี" class="w-full h-full object-cover object-center opacity-45">
-      <div class="absolute inset-0 bg-gradient-to-t from-ink via-ink/60 to-ink/30"></div>
-    </div>
-
-    <div class="relative max-w-7xl mx-auto px-4 sm:px-8 pt-16 pb-20 sm:pt-28 sm:pb-32">
-      <div class="max-w-2xl space-y-5">
-        <p class="text-sm font-medium text-orange-400 tracking-wide">
-          สนามบินสุราษฎร์ธานี • เปิดรับ-ส่งรถ 24 ชั่วโมง
-        </p>
-        <h1 class="text-4xl sm:text-6xl font-bold leading-[1.15] tracking-tight">
-          รถเช่าสุราษฎร์ธานี<br>ที่คุยง่ายเหมือนคนกันเอง
-        </h1>
-        <p class="text-base sm:text-lg text-stone-300 leading-relaxed max-w-xl">
-          ขับเองไม่ต้องใช้บัตรเครดิต หรือเลือกเช่าพร้อมคนขับพาเที่ยวเขื่อนเชี่ยวหลาน เขาสก และท่าเรือดอนสัก ลงเครื่องปุ๊บรับรถได้ทันที
-        </p>
-      </div>
-
-      <!-- Integrated Horizontal Booking Bar -->
-      <form id="quickSearchForm" class="mt-10 sm:mt-14 bg-white text-ink rounded-2xl p-4 sm:p-5 shadow-2xl grid grid-cols-1 sm:grid-cols-12 gap-3.5 items-end overflow-hidden">
-        <div class="sm:col-span-3 min-w-0">
-          <label class="block text-xs font-medium text-muted mb-1.5">จุดรับรถ</label>
-          <select id="searchPickup" class="w-full max-w-full min-w-0 bg-canvas border border-borderline rounded-xl px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:border-accent">
-            <option value="สนามบินสุราษฎร์ธานี">สนามบินสุราษฎร์</option>
-            <option value="ตัวเมืองสุราษฎร์ธานี">ตัวเมืองสุราษฎร์</option>
-            <option value="สถานีรถไฟพุนพิน">สถานีรถไฟพุนพิน</option>
-            <option value="ท่าเรือดอนสัก">ท่าเรือดอนสัก</option>
-          </select>
-        </div>
-        <div class="sm:col-span-3 min-w-0">
-          <label class="block text-xs font-medium text-muted mb-1.5">วันรับรถ</label>
-          <input type="date" id="searchStartDate" class="w-full max-w-full min-w-0 bg-canvas border border-borderline rounded-xl px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:border-accent">
-        </div>
-        <div class="sm:col-span-3 min-w-0">
-          <label class="block text-xs font-medium text-muted mb-1.5">วันคืนรถ</label>
-          <input type="date" id="searchEndDate" class="w-full max-w-full min-w-0 bg-canvas border border-borderline rounded-xl px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:border-accent">
-        </div>
-        <div class="sm:col-span-3 min-w-0">
-          <button type="submit" class="w-full min-h-[46px] bg-accent hover:bg-accentHover text-white font-semibold rounded-xl px-5 py-2.5 text-sm transition active:scale-95">
-            ดูรถว่าง & คำนวณราคา
-          </button>
-        </div>
-      </form>
-    </div>
-  </section>
-
-  <!-- Minimal Key Facts Strip -->
-  <section class="bg-white border-b border-borderline">
-    <div class="max-w-7xl mx-auto px-4 sm:px-8 py-6 grid grid-cols-2 md:grid-cols-4 gap-6 text-sm">
-      <div>
-        <span class="block text-2xl font-bold text-ink">900 ฿</span>
-        <span class="text-muted">ราคาเริ่มต้นต่อวัน</span>
-      </div>
-      <div>
-        <span class="block text-2xl font-bold text-ink">2,000 ฿</span>
-        <span class="text-muted">มัดจำเริ่มต้น (โอนคืนทันที)</span>
-      </div>
-      <div>
-        <span class="block text-2xl font-bold text-ink">14 รุ่น</span>
-        <span class="text-muted">เก๋ง · SUV · กระบะ · รถตู้</span>
-      </div>
-      <div>
-        <span class="block text-2xl font-bold text-ink">24 ชม.</span>
-        <span class="text-muted">รองรับทุกไฟลท์บินดึก/เช้า</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- Fleet Catalog (Clean 4-column desktop grid, borderless editorial feel) -->
-  <section id="fleet" class="max-w-7xl mx-auto px-4 sm:px-8 py-16 sm:py-24">
-    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
-      <div>
-        <p class="text-sm font-medium text-accent mb-1">รายการรถให้เช่า</p>
-        <h2 class="text-3xl sm:text-4xl font-bold text-ink tracking-tight">เลือกรุ่นที่เหมาะกับทริปของคุณ</h2>
-      </div>
-
-      <!-- Underline Category Tabs (not pill boxes) -->
-      <div id="filterButtons" class="flex gap-6 overflow-x-auto no-scrollbar border-b border-borderline -mx-4 px-4 sm:mx-0 sm:px-0">
-        <button data-cat="all" class="filter-btn shrink-0 pb-3 text-sm font-semibold text-ink border-b-2 border-accent transition">ทั้งหมด (14)</button>
-        <button data-cat="eco" class="filter-btn shrink-0 pb-3 text-sm font-medium text-muted hover:text-ink border-b-2 border-transparent transition">อีโก้คาร์/เก๋ง</button>
-        <button data-cat="sedan" class="filter-btn shrink-0 pb-3 text-sm font-medium text-muted hover:text-ink border-b-2 border-transparent transition">ซีดาน</button>
-        <button data-cat="suv" class="filter-btn shrink-0 pb-3 text-sm font-medium text-muted hover:text-ink border-b-2 border-transparent transition">SUV 7 ที่นั่ง</button>
-        <button data-cat="pickup" class="filter-btn shrink-0 pb-3 text-sm font-medium text-muted hover:text-ink border-b-2 border-transparent transition">กระบะ</button>
-        <button data-cat="van" class="filter-btn shrink-0 pb-3 text-sm font-medium text-muted hover:text-ink border-b-2 border-transparent transition">รถตู้</button>
-      </div>
-    </div>
-
-    <div id="carGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-8">
-      <!-- Rendered by JS -->
-    </div>
-
-    <p class="text-sm text-muted mt-10 pt-5 border-t border-borderline">
-      * ราคายังไม่รวมค่าน้ำมัน (รับรถเต็มถัง คืนเต็มถัง) รูปภาพใช้เพื่ออ้างอิงรุ่นรถ สามารถทัก Line ขอดูรูปคันจริงที่ว่างในวันเดินทางได้ครับ
-    </p>
-  </section>
-
-  <!-- Step-by-Step Process & Terms (New clean horizontal layout) -->
-  <section id="process" class="bg-white border-y border-borderline py-16 sm:py-24">
-    <div class="max-w-7xl mx-auto px-4 sm:px-8">
-      <div class="max-w-xl mb-12">
-        <p class="text-sm font-medium text-accent mb-1">ง่ายและตรงไปตรงมา</p>
-        <h2 class="text-3xl sm:text-4xl font-bold text-ink tracking-tight">ขั้นตอนการเช่า & เงื่อนไข</h2>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
-        <div class="space-y-2 border-t-2 border-ink pt-5">
-          <span class="text-xs font-bold text-accent tracking-widest">01</span>
-          <h3 class="text-lg font-bold text-ink">เตรียมเอกสารแค่ 2 อย่าง</h3>
-          <p class="text-sm text-muted leading-relaxed">
-            ใช้บัตรประชาชนตัวจริงและใบขับขี่รถยนต์ที่ยังไม่หมดอายุ (ไม่ต้องใช้บัตรเครดิต)
-          </p>
-        </div>
-
-        <div class="space-y-2 border-t-2 border-ink pt-5">
-          <span class="text-xs font-bold text-accent tracking-widest">02</span>
-          <h3 class="text-lg font-bold text-ink">วางมัดจำเริ่มต้น 2,000 บาท</h3>
-          <p class="text-sm text-muted leading-relaxed">
-            ค่ามัดจำ 2,000–3,000 บาทตามรุ่นรถ และโอนคืนให้ทันทีเมื่อตรวจรับรถคืนเรียบร้อย
-          </p>
-        </div>
-
-        <div class="space-y-2 border-t-2 border-ink pt-5">
-          <span class="text-xs font-bold text-accent tracking-widest">03</span>
-          <h3 class="text-lg font-bold text-ink">รับรถที่ทางออกขาเข้า ชั้น 1</h3>
-          <p class="text-sm text-muted leading-relaxed">
-            แจ้งเลขที่เที่ยวบินไว้ล่วงหน้า พอเครื่องลงเจ้าหน้าที่จะโทรหาและนำรถมารอส่งมอบทันที
-          </p>
-        </div>
-
-        <div class="space-y-2 border-t-2 border-ink pt-5">
-          <span class="text-xs font-bold text-accent tracking-widest">04</span>
-          <h3 class="text-lg font-bold text-ink">นับ 1 วัน = 24 ชั่วโมง</h3>
-          <p class="text-sm text-muted leading-relaxed">
-            รับน้ำมันเต็มถัง คืนเต็มถัง รถทุกคันมีประกันภัยคุ้มครองและทีมงานดูแลตลอด 24 ชม.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Split Driver Service Feature -->
-  <section id="driver" class="max-w-7xl mx-auto px-4 sm:px-8 py-16 sm:py-24">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-      <div class="lg:col-span-6">
-        <div class="aspect-[4/3] rounded-2xl overflow-hidden bg-stone-200">
-          <img src="https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=1000&q=80" alt="บริการเช่ารถพร้อมคนขับ สุราษฎร์ธานี" class="w-full h-full object-cover">
-        </div>
-      </div>
-      <div class="lg:col-span-6 space-y-5">
-        <p class="text-sm font-medium text-accent">บริการเช่าพร้อมคนขับ</p>
-        <h2 class="text-3xl sm:text-4xl font-bold text-ink tracking-tight leading-tight">
-          ไม่อยากขับเอง<br>ให้เราพาเที่ยวทั่วภาคใต้
-        </h2>
-        <p class="text-base text-muted leading-relaxed">
-          ให้บริการทั้งรถตู้ VIP และ Toyota Fortuner คนขับสุภาพ ขับนุ่ม ชำนาญเส้นทาง ให้บริการวันละ 10 ชั่วโมง (ราคาไม่รวมค่าน้ำมันและค่าทางด่วน)
-        </p>
-        <ul class="space-y-2 text-sm text-ink pt-1">
-          <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-accent"></span>ตัวเมืองสุราษฎร์ · ท่าเรือดอนสัก (ไปสมุย/พะงัน)</li>
-          <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-accent"></span>เขื่อนรัชชประภา (เชี่ยวหลาน) · อุทยานแห่งชาติเขาสก</li>
-          <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-accent"></span>กระบี่ · ชุมพร · ระนอง · ภูเก็ต · หาดใหญ่</li>
-        </ul>
-        <div class="pt-3 flex flex-wrap gap-3">
-          <a href="https://line.me/ti/p/~kolahon" target="_blank" class="bg-ink hover:bg-accent text-white font-medium px-6 py-3 rounded-full text-sm transition">
-            สอบถามราคาเหมาทาง Line
-          </a>
-          <a href="tel:0630896596" class="border border-stone-300 hover:border-ink text-ink font-medium px-6 py-3 rounded-full text-sm transition">
-            โทร. 063-089-6596
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Customer Notes (Simple Editorial Rows) -->
-  <section class="bg-white border-t border-borderline py-16 sm:py-20">
-    <div class="max-w-7xl mx-auto px-4 sm:px-8">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-        <div class="lg:col-span-4">
-          <p class="text-sm font-medium text-accent mb-1">รีวิวจากลูกค้า</p>
-          <h2 class="text-2xl sm:text-3xl font-bold text-ink">เสียงตอบรับจากผู้เช่าจริง</h2>
-        </div>
-        <div class="lg:col-span-8 divide-y divide-borderline border-t border-b border-borderline">
-          <div class="py-5">
-            <p class="text-base text-ink leading-relaxed">“ลงเครื่องปุ๊บเจอเจ้าหน้าที่เลย รถใหม่สะอาด แอร์เย็น ไม่มีบัตรเครดิตก็เช่าได้ คืนรถเสร็จโอนมัดจำคืนไวมากครับ”</p>
-            <p class="text-sm text-muted mt-2">คุณธนกร · Toyota Yaris Ativ</p>
-          </div>
-          <div class="py-5">
-            <p class="text-base text-ink leading-relaxed">“จองพร้อมคนขับไปเขื่อนรัชชประภาและเขาสก พี่คนขับสุภาพ ขับนุ่ม นัดเวลาตรงเป๊ะ แนะนำร้านอร่อยให้ด้วย ประทับใจค่ะ”</p>
-            <p class="text-sm text-muted mt-2">คุณนภัสสร · รถตู้พร้อมคนขับ</p>
-          </div>
-          <div class="py-5">
-            <p class="text-base text-ink leading-relaxed">“มาทำธุระสุราษฎร์บ่อย ใช้บริการร้านนี้ประจำ ราคามิตรภาพ ไฟลท์ดึกก็มารอส่งรถให้ ตอบไลน์ไวครับ”</p>
-            <p class="text-sm text-muted mt-2">คุณกิตติพงษ์ · Honda New City</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- FAQ -->
-  <section id="faq" class="max-w-4xl mx-auto px-4 sm:px-8 py-16 sm:py-24">
-    <h2 class="text-2xl sm:text-3xl font-bold text-ink mb-8">คำถามที่พบบ่อย</h2>
-    <div class="divide-y divide-borderline border-y border-borderline">
-      <details class="group py-4">
-        <summary class="flex items-center justify-between cursor-pointer font-medium text-base text-ink">
-          <span>จุดนัดรับรถที่สนามบินสุราษฎร์ธานีอยู่ตรงไหน?</span>
-          <span class="faq-icon text-2xl text-muted transition-transform duration-200 ml-4">+</span>
-        </summary>
-        <p class="pt-3 text-sm sm:text-base text-muted leading-relaxed">
-          นัดรับได้ที่ทางออกผู้โดยสารขาเข้า ชั้น 1 ภายในอาคารผู้โดยสารสนามบินสุราษฎร์ธานีครับ พอเครื่องลงเจ้าหน้าที่จะโทรหาเพื่อส่งมอบรถทันที
-        </p>
-      </details>
-
-      <details class="group py-4">
-        <summary class="flex items-center justify-between cursor-pointer font-medium text-base text-ink">
-          <span>ถ้าไฟลท์บินดีเลย์ หรือลงเครื่องดึกมาก ต้องทำยังไง?</span>
-          <span class="faq-icon text-2xl text-muted transition-transform duration-200 ml-4">+</span>
-        </summary>
-        <p class="pt-3 text-sm sm:text-base text-muted leading-relaxed">
-          ร้านเปิดให้บริการ 24 ชั่วโมงครับ แค่แจ้งเลขที่เที่ยวบินให้แอดมินไว้ล่วงหน้า เจ้าหน้าที่จะคอยเช็กเวลาเครื่องลงและรอส่งรถให้ครับ
-        </p>
-      </details>
-
-      <details class="group py-4">
-        <summary class="flex items-center justify-between cursor-pointer font-medium text-base text-ink">
-          <span>คืนรถช้ากว่าเวลาที่กำหนด มีค่าใช้จ่ายเพิ่มไหม?</span>
-          <span class="faq-icon text-2xl text-muted transition-transform duration-200 ml-4">+</span>
-        </summary>
-        <p class="pt-3 text-sm sm:text-base text-muted leading-relaxed">
-          คิดค่าล่วงเวลาเป็นรายชั่วโมง (100–200 บาท/ชม. ตามรุ่นรถ) ถ้าเกิน 4–5 ชั่วโมงจะคิดเพิ่มเป็น 1 วันครับ แนะนำทักแจ้งล่วงหน้าเพื่อเช็กคิวรถ
-        </p>
-      </details>
-
-      <details class="group py-4">
-        <summary class="flex items-center justify-between cursor-pointer font-medium text-base text-ink">
-          <span>รับรถที่สนามบิน แล้วไปคืนที่ท่าเรือดอนสักได้ไหม?</span>
-          <span class="faq-icon text-2xl text-muted transition-transform duration-200 ml-4">+</span>
-        </summary>
-        <p class="pt-3 text-sm sm:text-base text-muted leading-relaxed">
-          รับ-คืนต่างจุดได้ครับ โดยจะมีค่ารับ-ส่งนอกสถานที่เพิ่มตามระยะทาง สามารถทัก Line สอบถามราคาก่อนจองได้เลยครับ
-        </p>
-      </details>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer id="contact" class="bg-ink text-stone-300 pt-16 pb-28 sm:pb-14">
-    <div class="max-w-7xl mx-auto px-4 sm:px-8 grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-stone-800">
-      <div class="md:col-span-5 space-y-3">
-        <h3 class="text-white font-bold text-2xl">ชิตรถเช่าสุราษฎร์ธานี</h3>
-        <p class="text-sm text-stone-400 leading-relaxed max-w-sm">
-          รถเช่าขับเองและพร้อมคนขับ สนามบินสุราษฎร์ธานี<br>
-          10/3 ม.1 ต.หัวเตย อ.พุนพิน จ.สุราษฎร์ธานี 84130
-        </p>
-        <div class="pt-2 space-y-1.5 text-sm">
-          <p><a href="tel:0630896596" class="text-white hover:text-orange-400 transition">โทร. 063-089-6596</a></p>
-          <p><a href="https://line.me/ti/p/~kolahon" target="_blank" class="text-white hover:text-orange-400 transition">Line ID: kolahon</a></p>
-          <p class="text-stone-400">Facebook: เหมียว เหมียว</p>
-        </div>
-      </div>
-
-      <div class="md:col-span-7">
-        <div class="rounded-2xl overflow-hidden border border-stone-800 h-52 bg-stone-900">
-          <iframe
-            title="แผนที่ชิตรถเช่าสุราษฎร์ธานี"
-            src="https://maps.google.com/maps?q=Surat%20Thani%20Airport&t=&z=13&ie=UTF8&iwloc=&output=embed"
-            class="w-full h-full border-0 opacity-90"
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade">
-          </iframe>
-        </div>
-        <a href="https://www.google.com/maps/search/?api=1&query=สนามบินสุราษฎร์ธานี+ตำบลหัวเตย+อำเภอพุนพิน+สุราษฎร์ธานี" target="_blank" class="inline-block text-xs text-orange-400 hover:underline mt-3">
-          เปิดนำทางใน Google Maps →
-        </a>
-      </div>
-    </div>
-    <p class="text-center text-xs text-stone-500 pt-8">© 2026 ชิตรถเช่าสุราษฎร์ธานี (Chit Car Rent)</p>
-  </footer>
-
-  <!-- Mobile Sticky Bottom Bar -->
-  <div class="fixed bottom-0 inset-x-0 md:hidden bg-white/95 backdrop-blur border-t border-borderline px-4 pt-3 safe-bottom grid grid-cols-2 gap-3 z-30">
-    <a href="tel:0630896596" class="text-center bg-ink text-white font-medium py-3 rounded-full text-sm active:scale-95 transition">โทร. 063-089-6596</a>
-    <a href="https://line.me/ti/p/~kolahon" target="_blank" class="text-center bg-linegreen text-white font-medium py-3 rounded-full text-sm active:scale-95 transition">แอดไลน์จองรถ</a>
-  </div>
-
-  <!-- Booking Modal -->
-  <div id="bookingModal" class="fixed inset-0 bg-ink/60 backdrop-blur-sm z-50 hidden items-end sm:items-center justify-center sm:p-4">
-    <div class="bg-white rounded-t-3xl sm:rounded-2xl max-w-md w-full shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
-      <div class="px-6 py-4 border-b border-borderline flex items-center justify-between">
-        <div>
-          <p class="text-xs text-muted">คำนวณราคาจอง</p>
-          <h3 id="modalCarName" class="text-lg font-bold text-ink">-</h3>
-        </div>
-        <button id="closeModal" class="w-8 h-8 rounded-full bg-canvas text-ink flex items-center justify-center text-xl leading-none">&times;</button>
-      </div>
-      <div class="p-6 pb-8 sm:pb-6 space-y-4 overflow-y-auto safe-bottom">
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div class="min-w-0">
-            <label class="block text-xs font-medium text-muted mb-1">วันรับรถ</label>
-            <input type="date" id="modalStartDate" class="w-full max-w-full min-w-0 border border-borderline rounded-xl px-3 py-2 text-sm bg-canvas focus:outline-none focus:border-accent">
-          </div>
-          <div class="min-w-0">
-            <label class="block text-xs font-medium text-muted mb-1">วันคืนรถ</label>
-            <input type="date" id="modalEndDate" class="w-full max-w-full min-w-0 border border-borderline rounded-xl px-3 py-2 text-sm bg-canvas focus:outline-none focus:border-accent">
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div class="min-w-0">
-            <label class="block text-xs font-medium text-muted mb-1">จุดรับรถ</label>
-            <select id="modalPickup" class="w-full border border-borderline rounded-xl px-3 py-2 text-sm bg-canvas focus:outline-none focus:border-accent">
-              <option value="สนามบินสุราษฎร์ธานี">สนามบินสุราษฎร์ธานี</option>
-              <option value="ตัวเมืองสุราษฎร์ธานี">ตัวเมืองสุราษฎร์ธานี</option>
-              <option value="สถานีรถไฟพุนพิน">สถานีรถไฟพุนพิน</option>
-              <option value="ท่าเรือดอนสัก">ท่าเรือดอนสัก</option>
-            </select>
-          </div>
-          <div class="min-w-0">
-            <label class="block text-xs font-medium text-muted mb-1">รูปแบบการเช่า</label>
-            <select id="modalDriver" class="w-full border border-borderline rounded-xl px-3 py-2 text-sm bg-canvas focus:outline-none focus:border-accent">
-              <option value="self">ขับเอง (ไม่รวมน้ำมัน)</option>
-              <option value="driver">พร้อมคนขับ (+500฿/วัน)</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="bg-canvas rounded-xl p-4 flex items-center justify-between">
-          <div>
-            <p class="text-xs text-muted">ค่าเช่าโดยประมาณ</p>
-            <p class="text-sm font-medium text-ink"><span id="modalDays">1</span> วัน × <span id="modalRate">0</span> ฿</p>
-          </div>
-          <span id="modalTotal" class="text-2xl font-bold text-accent">0 ฿</span>
-        </div>
-
-        <div class="flex flex-col sm:flex-row gap-2.5">
-          <button id="confirmRentBtn" class="flex-1 bg-accent hover:bg-accentHover text-white font-semibold py-3 px-4 rounded-full transition text-sm active:scale-95">
-            ยืนยันเช่าคันนี้ (ขึ้นสถานะไม่ว่าง)
-          </button>
-          <button id="copyLineBtn" class="bg-ink hover:bg-stone-800 text-white font-medium py-3 px-5 rounded-full transition text-sm active:scale-95">
-            คัดลอกส่งไลน์
-          </button>
-        </div>
-        <a href="https://line.me/ti/p/~kolahon" target="_blank" class="block w-full bg-linegreen hover:bg-green-600 text-white font-medium py-3 px-6 rounded-full transition text-center text-sm">
-          เปิด Line เพื่อส่งสลิป/ยืนยันกับแอดมิน
-        </a>
-        <p id="copyToast" class="text-center text-xs text-accent font-medium hidden">คัดลอกแล้วครับ กดปุ่มเปิด Line แล้ววางส่งให้แอดมินได้เลย</p>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-    const mobileMenu = document.getElementById('mobileMenu');
-    mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
-    document.querySelectorAll('.mobile-link').forEach(link => {
-      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
-    });
-
-    const cars = [
-      { id: 1, name: 'Toyota Yaris Ativ', cat: 'eco', catLabel: 'อีโก้คาร์', price: 900, seats: 4, gear: 'ออโต้', img: 'https://images.unsplash.com/photo-1590362891991-f776e747a588?auto=format&fit=crop&w=600&q=80' },
-      { id: 2, name: 'Toyota Vios', cat: 'eco', catLabel: 'อีโก้คาร์', price: 1000, seats: 4, gear: 'ออโต้', img: 'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=600&q=80' },
-      { id: 3, name: 'Nissan Almera', cat: 'eco', catLabel: 'อีโก้คาร์', price: 1000, seats: 4, gear: 'ออโต้', img: 'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=600&q=80' },
-      { id: 4, name: 'Suzuki Swift', cat: 'eco', catLabel: 'อีโก้คาร์', price: 1000, seats: 4, gear: 'ออโต้', img: 'https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=600&q=80' },
-      { id: 5, name: 'Honda Jazz', cat: 'eco', catLabel: 'เก๋ง 5 ประตู', price: 1200, seats: 5, gear: 'ออโต้', img: 'https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=600&q=80' },
-      { id: 6, name: 'Honda New City', cat: 'eco', catLabel: 'รถเก๋ง', price: 1300, seats: 5, gear: 'ออโต้', img: 'https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=600&q=80' },
-      { id: 7, name: 'Toyota Altis', cat: 'sedan', catLabel: 'ซีดาน', price: 1500, seats: 5, gear: 'ออโต้', img: 'https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?auto=format&fit=crop&w=600&q=80' },
-      { id: 8, name: 'Toyota Altis Hybrid', cat: 'sedan', catLabel: 'ไฮบริด', price: 1800, seats: 5, gear: 'ออโต้', img: 'https://images.unsplash.com/photo-1619767886558-efdc259cde1a?auto=format&fit=crop&w=600&q=80' },
-      { id: 9, name: 'รถกระบะตอนครึ่ง', cat: 'pickup', catLabel: 'กระบะ', price: 1500, seats: 2, gear: 'ธรรมดา/ออโต้', img: 'https://images.unsplash.com/photo-1559416523-140ddc3d238c?auto=format&fit=crop&w=600&q=80' },
-      { id: 10, name: 'รถกระบะสองประตู', cat: 'pickup', catLabel: 'กระบะ', price: 1500, seats: 2, gear: 'ธรรมดา/ออโต้', img: 'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=600&q=80' },
-      { id: 11, name: 'Toyota Fortuner', cat: 'suv', catLabel: 'SUV 7 ที่นั่ง', price: 2000, seats: 7, gear: 'ออโต้', img: 'https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=600&q=80' },
-      { id: 12, name: 'Isuzu Mu-X', cat: 'suv', catLabel: 'SUV 7 ที่นั่ง', price: 2300, seats: 7, gear: 'ออโต้', img: 'https://images.unsplash.com/photo-1544636331-e26879cd4d9b?auto=format&fit=crop&w=600&q=80' },
-      { id: 13, name: 'Toyota Fortuner New', cat: 'suv', catLabel: 'SUV รุ่นใหม่', price: 2500, seats: 7, gear: 'ออโต้', img: 'https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?auto=format&fit=crop&w=600&q=80' },
-      { id: 14, name: 'Van (รถตู้ VIP)', cat: 'van', catLabel: 'รถตู้', price: 2500, seats: 10, gear: 'พร้อมคนขับ', img: 'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=600&q=80' }
-    ];
-
-    const today = new Date();
-    const tomorrow = new Date(today);
-    tomorrow.setDate(today.getDate() + 1);
-    const fmt = d => d.toISOString().split('T')[0];
-
-    document.getElementById('searchStartDate').value = fmt(today);
-    document.getElementById('searchEndDate').value = fmt(tomorrow);
-    document.getElementById('modalStartDate').value = fmt(today);
-    document.getElementById('modalEndDate').value = fmt(tomorrow);
-
-    let currentFilter = 'all';
-    const STORAGE_KEY = 'chitcarrent_booked_cars';
-
-    function getBookedCars() {
-      try {
-        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
-      } catch {
-        return {};
-      }
-    }
-
-    function saveBookedCars(data) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-    }
-
-    window.releaseCar = function(id) {
-      const booked = getBookedCars();
-      delete booked[id];
-      saveBookedCars(booked);
-      renderCars(currentFilter);
-    };
-
-    const carGrid = document.getElementById('carGrid');
-    function renderCars(filter = 'all') {
-      currentFilter = filter;
-      const booked = getBookedCars();
-      const list = filter === 'all' ? cars : cars.filter(c => c.cat === filter);
-      carGrid.innerHTML = list.map(car => {
-        const bookingInfo = booked[car.id];
-        const isBooked = Boolean(bookingInfo);
-        return `
-        <article class="group flex flex-col ${isBooked ? 'opacity-85' : ''}">
-          <div class="relative aspect-[4/3] bg-stone-200 rounded-xl overflow-hidden mb-3">
-            <img src="${car.img}" alt="${car.name}" class="w-full h-full object-cover ${isBooked ? 'grayscale opacity-75' : 'group-hover:scale-105'} transition duration-500">
-            ${isBooked ? `
-              <div class="absolute inset-0 bg-ink/40 flex items-center justify-center">
-                <span class="bg-red-600 text-white text-sm font-bold px-4 py-1.5 rounded-full shadow">ไม่ว่าง</span>
-              </div>
-            ` : `
-              <span class="absolute top-2.5 left-2.5 bg-white/95 text-emerald-700 text-[11px] font-semibold px-2.5 py-1 rounded-full shadow-sm">ว่าง</span>
-            `}
-          </div>
-          <div class="flex items-start justify-between gap-2">
-            <div>
-              <h3 class="font-bold text-base text-ink leading-snug">${car.name}</h3>
-              <p class="text-xs text-muted mt-0.5">${car.catLabel} · ${car.seats} ที่นั่ง · ${car.gear}</p>
-              ${isBooked ? `<p class="text-[11px] text-red-600 font-medium mt-1">จองแล้ว: ${bookingInfo.start} ถึง ${bookingInfo.end}</p>` : ''}
-            </div>
-            <div class="text-right shrink-0">
-              <span class="block font-bold text-base text-accent leading-tight">${car.price.toLocaleString()}฿</span>
-              <span class="block text-[11px] text-muted">/วัน</span>
-            </div>
-          </div>
-          ${isBooked ? `
-            <div class="mt-3 flex gap-2">
-              <button disabled class="flex-1 bg-stone-200 text-stone-500 font-medium text-sm py-2 rounded-full cursor-not-allowed">
-                ไม่ว่าง
-              </button>
-              <button onclick="releaseCar(${car.id})" class="px-3.5 border border-borderline bg-white hover:border-ink text-xs font-medium text-muted hover:text-ink rounded-full transition" title="คืนสถานะเป็นว่าง">
-                รีเซ็ต
-              </button>
-            </div>
-          ` : `
-            <button onclick="openBooking(${car.id})" class="mt-3 w-full border border-borderline bg-white hover:border-ink hover:bg-ink hover:text-white text-ink font-medium text-sm py-2 rounded-full transition active:scale-95">
-              เลือกคันนี้
+<body class="bg-slate-50 text-slate-800 antialiased flex flex-col min-h-screen">
+    <div id="privateGate" class="private-gate" role="dialog" aria-modal="true" aria-labelledby="privateGateTitle">
+        <form id="privateGateForm" class="private-gate-card">
+            <p class="text-sm font-medium text-orange-600 mb-1">พื้นที่ส่วนตัว</p>
+            <h2 id="privateGateTitle" class="text-2xl font-bold text-slate-900 mb-5">กรุณาใส่รหัสผ่าน</h2>
+            <input id="privatePassword" type="password" autocomplete="current-password"
+                class="w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-slate-900 outline-none focus:border-orange-500"
+                placeholder="รหัสผ่าน" required>
+            <p id="privateGateError" class="private-gate-error text-sm mt-2 hidden">รหัสผ่านไม่ถูกต้อง</p>
+            <button type="submit"
+                class="mt-5 w-full rounded-xl bg-orange-500 px-4 py-3 font-semibold text-white transition hover:bg-orange-600">
+                เข้าใช้งาน
             </button>
-          `}
-        </article>
-      `;
-      }).join('');
-    }
-    renderCars();
+        </form>
+    </div>
+    <script>
+        (() => {
+            const passwordHash = 'f72893e815e62335de4b5db00f5df0f0893a766b881bcb4901adc5400556f5d2';
+            const gate = document.getElementById('privateGate');
+            const form = document.getElementById('privateGateForm');
+            const input = document.getElementById('privatePassword');
+            const error = document.getElementById('privateGateError');
 
-    document.querySelectorAll('.filter-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.filter-btn').forEach(b => {
-          b.className = 'filter-btn shrink-0 pb-3 text-sm font-medium text-muted hover:text-ink border-b-2 border-transparent transition';
-        });
-        btn.className = 'filter-btn shrink-0 pb-3 text-sm font-semibold text-ink border-b-2 border-accent transition';
-        renderCars(btn.dataset.cat);
-      });
-    });
+            async function hashPassword(value) {
+                const bytes = new TextEncoder().encode(value);
+                const digest = await crypto.subtle.digest('SHA-256', bytes);
+                return Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('');
+            }
 
-    document.getElementById('quickSearchForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      document.getElementById('modalPickup').value = document.getElementById('searchPickup').value;
-      document.getElementById('modalStartDate').value = document.getElementById('searchStartDate').value;
-      document.getElementById('modalEndDate').value = document.getElementById('searchEndDate').value;
-      document.getElementById('fleet').scrollIntoView({ behavior: 'smooth' });
-    });
+            async function unlock() {
+                if (await hashPassword(input.value) === passwordHash) {
+                    sessionStorage.setItem('privateUnlocked', 'true');
+                    document.body.classList.add('authenticated');
+                    gate.setAttribute('aria-hidden', 'true');
+                    input.value = '';
+                    return;
+                }
+                error.classList.remove('hidden');
+                input.select();
+            }
 
-    let selectedCar = null;
-    const modal = document.getElementById('bookingModal');
+            if (sessionStorage.getItem('privateUnlocked') === 'true') {
+                document.body.classList.add('authenticated');
+                gate.setAttribute('aria-hidden', 'true');
+            } else {
+                window.setTimeout(() => input.focus(), 100);
+            }
 
-    function updateModalCalc() {
-      if (!selectedCar) return;
-      const start = new Date(document.getElementById('modalStartDate').value);
-      const end = new Date(document.getElementById('modalEndDate').value);
-      let days = Math.ceil((end - start) / (1000 * 60 * 60 * 24));
-      if (isNaN(days) || days < 1) days = 1;
+            form.addEventListener('submit', async event => {
+                event.preventDefault();
+                await unlock();
+            });
+        })();
+    </script>
+    <div id="app-shell">
 
-      const driverFee = document.getElementById('modalDriver').value === 'driver' ? 500 : 0;
-      const dailyRate = selectedCar.price + driverFee;
-      const total = days * dailyRate;
+    <!-- Navbar -->
+    <header class="bg-navy-900 text-white sticky top-0 z-40 shadow-lg border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <a href="javascript:void(0)" onclick="navigateTo('home')" class="flex items-center space-x-3 group">
+                    <div class="w-10 h-10 bg-brand-orange rounded-xl flex items-center justify-center shadow-md group-hover:bg-brand-orangeHover transition">
+                        <i class="fa-solid fa-car-side text-white text-xl"></i>
+                    </div>
+                    <div>
+                        <span class="text-xl font-bold tracking-tight block leading-none">Siam<span class="text-brand-orange">Drive</span></span>
+                        <span class="text-[11px] text-slate-400 tracking-wider uppercase">Car Rental Service</span>
+                    </div>
+                </a>
 
-      document.getElementById('modalDays').textContent = days;
-      document.getElementById('modalRate').textContent = dailyRate.toLocaleString();
-      document.getElementById('modalTotal').textContent = total.toLocaleString() + ' ฿';
-    }
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center space-x-1 lg:space-x-2">
+                    <button onclick="navigateTo('home')" id="nav-home" class="nav-link px-4 py-2 rounded-lg text-sm font-medium transition hover:bg-slate-800 text-brand-orange">หน้าแรก</button>
+                    <button onclick="navigateTo('cars')" id="nav-cars" class="nav-link px-4 py-2 rounded-lg text-sm font-medium transition hover:bg-slate-800 text-slate-300">รถทั้งหมด (12)</button>
+                    <button onclick="navigateTo('terms')" id="nav-terms" class="nav-link px-4 py-2 rounded-lg text-sm font-medium transition hover:bg-slate-800 text-slate-300">เงื่อนไขการเช่า</button>
+                    <button onclick="navigateTo('contact')" id="nav-contact" class="nav-link px-4 py-2 rounded-lg text-sm font-medium transition hover:bg-slate-800 text-slate-300">ติดต่อเรา</button>
+                </nav>
 
-    window.openBooking = function(id) {
-      selectedCar = cars.find(c => c.id === id);
-      document.getElementById('modalCarName').textContent = selectedCar.name;
-      document.getElementById('copyToast').classList.add('hidden');
-      updateModalCalc();
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      document.body.style.overflow = 'hidden';
-    };
+                <!-- CTA Button & Mobile Menu Toggle -->
+                <div class="flex items-center space-x-3">
+                    <button onclick="navigateTo('cars')" class="hidden sm:inline-flex items-center bg-brand-orange hover:bg-brand-orangeHover text-white text-sm font-medium px-5 py-2.5 rounded-xl shadow-md transition transform hover:-translate-y-0.5">
+                        <i class="fa-regular fa-calendar-check mr-2"></i> จองรถเลย
+                    </button>
+                    <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg text-slate-300 hover:bg-slate-800 focus:outline-none">
+                        <i class="fa-solid fa-bars text-xl" id="mobile-menu-icon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
 
-    function closeModal() {
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-      document.body.style.overflow = '';
-    }
+        <!-- Mobile Navigation Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-navy-950 border-t border-slate-800 px-4 pt-2 pb-4 space-y-1">
+            <button onclick="navigateTo('home'); toggleMobileMenu();" class="block w-full text-left px-4 py-3 rounded-lg text-base font-medium text-white hover:bg-slate-800">หน้าแรก</button>
+            <button onclick="navigateTo('cars'); toggleMobileMenu();" class="block w-full text-left px-4 py-3 rounded-lg text-base font-medium text-slate-300 hover:bg-slate-800">รถทั้งหมด (12 คัน)</button>
+            <button onclick="navigateTo('terms'); toggleMobileMenu();" class="block w-full text-left px-4 py-3 rounded-lg text-base font-medium text-slate-300 hover:bg-slate-800">เงื่อนไขการเช่า</button>
+            <button onclick="navigateTo('contact'); toggleMobileMenu();" class="block w-full text-left px-4 py-3 rounded-lg text-base font-medium text-slate-300 hover:bg-slate-800">ติดต่อเรา</button>
+        </div>
+    </header>
 
-    document.getElementById('closeModal').addEventListener('click', closeModal);
-    modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+    <!-- Main Content Container -->
+    <main class="flex-grow">
 
-    ['modalStartDate', 'modalEndDate', 'modalDriver'].forEach(id => {
-      document.getElementById(id).addEventListener('change', updateModalCalc);
-    });
+        <!-- ==================== PAGE 1: HOME ==================== -->
+        <section id="page-home" class="page-section">
+            <!-- Hero Banner -->
+            <div class="relative bg-navy-900 text-white overflow-hidden">
+                <div class="absolute inset-0 z-0 opacity-30">
+                    <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1920&q=80" alt="Luxury Car Rental Banner" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/1920x800/0f172a/ffffff?text=SiamDrive+Car+Rental'">
+                </div>
+                <div class="absolute inset-0 bg-gradient-to-r from-navy-950 via-navy-900/90 to-transparent z-0"></div>
 
-    document.getElementById('confirmRentBtn').addEventListener('click', () => {
-      if (!selectedCar) return;
-      const start = document.getElementById('modalStartDate').value;
-      const end = document.getElementById('modalEndDate').value;
-      const booked = getBookedCars();
-      booked[selectedCar.id] = { start, end };
-      saveBookedCars(booked);
-      renderCars(currentFilter);
-      closeModal();
-    });
+                <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                        <div class="lg:col-span-7 space-y-6">
+                            <span class="inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-semibold bg-brand-orange/20 text-brand-orange border border-brand-orange/30">
+                                <i class="fa-solid fa-shield-halved mr-2"></i> ประกันภัยชั้น 1 ทุกคัน • รถใหม่สะอาด ฆ่าเชื้อก่อนส่งมอบ
+                            </span>
+                            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight">
+                                บริการเช่ารถคุณภาพ<br>
+                                <span class="text-brand-orange">เดินทางมั่นใจ</span> ทุกเส้นทาง
+                            </h1>
+                            <p class="text-slate-300 text-base sm:text-lg max-w-xl leading-relaxed">
+                                พร้อมให้บริการรถเช่าหลากหลายรุ่น ตั้งแต่ Eco Car ประหยัดน้ำมัน ไปจนถึง SUV และรถตู้ VIP รับ-ส่งฟรีถึงสนามบิน จองง่าย คำนวณราคาชัดเจน ไม่มีบวกเพิ่มหน้างาน
+                            </p>
+                            <div class="flex flex-wrap gap-4 pt-2">
+                                <button onclick="navigateTo('cars')" class="bg-brand-orange hover:bg-brand-orangeHover text-white font-semibold px-7 py-3.5 rounded-xl shadow-lg transition flex items-center">
+                                    เลือกรถเช่าทั้งหมด <i class="fa-solid fa-arrow-right ml-2"></i>
+                                </button>
+                                <a href="javascript:void(0)" onclick="showToast('เปิดหน้าแชท LINE Official: @siamdrive (เดโม)', 'info')" class="bg-white/10 hover:bg-white/20 backdrop-blur border border-white/20 text-white font-semibold px-7 py-3.5 rounded-xl transition flex items-center">
+                                    <i class="fa-brands fa-line text-[#06C755] text-xl mr-2"></i> แอดไลน์สอบถาม
+                                </a>
+                            </div>
+                        </div>
 
-    document.getElementById('copyLineBtn').addEventListener('click', () => {
-      const start = document.getElementById('modalStartDate').value;
-      const end = document.getElementById('modalEndDate').value;
-      const pickup = document.getElementById('modalPickup').value;
-      const driver = document.getElementById('modalDriver').value === 'driver' ? 'พร้อมคนขับ (ไม่รวมน้ำมัน)' : 'ขับเอง (ไม่รวมน้ำมัน)';
-      const total = document.getElementById('modalTotal').textContent;
+                        <!-- Quick Booking Widget -->
+                        <div class="lg:col-span-5">
+                            <div class="bg-white text-slate-800 rounded-2xl shadow-2xl p-6 sm:p-8 border border-slate-100">
+                                <h3 class="text-xl font-bold text-navy-900 mb-1 flex items-center">
+                                    <i class="fa-solid fa-magnifying-glass-location text-brand-orange mr-2.5"></i> ค้นหารถว่างด่วน
+                                </h3>
+                                <p class="text-xs text-slate-500 mb-5">เลือกวันรับ-คืนรถ เพื่อคำนวณราคาทันที</p>
 
-      const text = `สวัสดีครับ สนใจจองรถกับชิตรถเช่าสุราษฎร์ธานี\nรุ่นรถ: ${selectedCar.name}\nรูปแบบ: ${driver}\nจุดรับรถ: ${pickup}\nวันที่รับ: ${start}\nวันที่คืน: ${end}\nราคาโดยประมาณ: ${total}`;
-      navigator.clipboard.writeText(text).then(() => {
-        document.getElementById('copyToast').classList.remove('hidden');
-      });
-    });
-  </script>
+                                <form onsubmit="handleQuickSearch(event)" class="space-y-4">
+                                    <div>
+                                        <label class="block text-xs font-semibold text-slate-600 mb-1">จุดรับ-คืนรถ</label>
+                                        <select id="quick-location" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-brand-orange focus:border-brand-orange outline-none">
+                                            <option value="airport">สนามบินสุราษฎร์ธานี / สนามบินหลัก (ฟรี)</option>
+                                            <option value="city">สำนักงานใหญ่ / ในตัวเมือง (ฟรี)</option>
+                                            <option value="hotel">ส่งที่โรงแรม/ที่พัก (+300 บาท)</option>
+                                        </select>
+                                    </div>
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                        <div>
+                                            <label class="block text-xs font-semibold text-slate-600 mb-1">วันรับรถ</label>
+                                            <input type="date" id="quick-pickup-date" required class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 text-sm focus:ring-2 focus:ring-brand-orange outline-none">
+                                        </div>
+                                        <div>
+                                            <label class="block text-xs font-semibold text-slate-600 mb-1">วันคืนรถ</label>
+                                            <input type="date" id="quick-return-date" required class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 text-sm focus:ring-2 focus:ring-brand-orange outline-none">
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-semibold text-slate-600 mb-1">ประเภทรถที่ต้องการ</label>
+                                        <select id="quick-category" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-brand-orange outline-none">
+                                            <option value="all">ทั้งหมด (12 คัน)</option>
+                                            <option value="eco">รถเก๋ง Eco Car</option>
+                                            <option value="sedan">รถซีดาน (Sedan)</option>
+                                            <option value="suv">รถ SUV / PPV</option>
+                                            <option value="van">รถตู้ VIP</option>
+                                        </select>
+                                    </div>
+                                    <button type="submit" class="w-full bg-navy-900 hover:bg-navy-800 text-white font-semibold py-3 rounded-xl shadow-md transition flex items-center justify-center">
+                                        <i class="fa-solid fa-search mr-2"></i> ค้นหารถพร้อมราคา
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Highlights / Features -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <h2 class="text-2xl sm:text-3xl font-bold text-navy-900">ทำไมต้องเช่ารถกับ <span class="text-brand-orange">SiamDrive</span></h2>
+                    <p class="text-slate-500 mt-2 text-sm sm:text-base">เรามุ่งมั่นมอบประสบการณ์การเดินทางที่ดีที่สุด ปลอดภัย และโปร่งใสทุกขั้นตอน</p>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition text-center">
+                        <div class="w-14 h-14 mx-auto bg-orange-50 text-brand-orange rounded-2xl flex items-center justify-center text-2xl mb-4">
+                            <i class="fa-solid fa-sparkles"></i>
+                        </div>
+                        <h3 class="font-bold text-navy-900 mb-2">รถใหม่สะอาดทุกคัน</h3>
+                        <p class="text-sm text-slate-500">เช็กระยะศูนย์บริการตามกำหนด ทำความสะอาดและพ่นฆ่าเชื้อก่อนส่งมอบ</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition text-center">
+                        <div class="w-14 h-14 mx-auto bg-blue-50 text-brand-blue rounded-2xl flex items-center justify-center text-2xl mb-4">
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </div>
+                        <h3 class="font-bold text-navy-900 mb-2">ประกันภัยชั้น 1</h3>
+                        <p class="text-sm text-slate-500">อุ่นใจตลอดการเดินทาง รถทุกคันมีประกันภัยชั้น 1 คุ้มครองครบถ้วน</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition text-center">
+                        <div class="w-14 h-14 mx-auto bg-emerald-50 text-emerald-600 rounded-2xl flex items-center justify-center text-2xl mb-4">
+                            <i class="fa-solid fa-plane-arrival"></i>
+                        </div>
+                        <h3 class="font-bold text-navy-900 mb-2">ส่งรถถึงสนามบิน</h3>
+                        <p class="text-sm text-slate-500">รับและคืนรถได้ที่สนามบินฟรี ตรงเวลา ไม่ต้องเสียเวลารอนาน</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition text-center">
+                        <div class="w-14 h-14 mx-auto bg-purple-50 text-purple-600 rounded-2xl flex items-center justify-center text-2xl mb-4">
+                            <i class="fa-solid fa-headset"></i>
+                        </div>
+                        <h3 class="font-bold text-navy-900 mb-2">ช่วยเหลือฉุกเฉิน 24 ชม.</h3>
+                        <p class="text-sm text-slate-500">มีทีมงานสแตนด์บายดูแลตลอด 24 ชั่วโมง พร้อมรถทดแทนกรณีฉุกเฉิน</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Featured Cars -->
+            <div class="bg-slate-100 py-16">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-10 gap-4">
+                        <div>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-navy-900">รถเช่ายอดนิยม</h2>
+                            <p class="text-slate-500 mt-1 text-sm">รุ่นที่ลูกค้าเลือกใช้บริการบ่อยที่สุด การันตีความประหยัดและความคุ้มค่า</p>
+                        </div>
+                        <button onclick="navigateTo('cars')" class="text-brand-orange hover:text-brand-orangeHover font-semibold text-sm flex items-center">
+                            ดูรถทั้งหมด 12 คัน <i class="fa-solid fa-chevron-right ml-1.5 text-xs"></i>
+                        </button>
+                    </div>
+                    <div id="featured-cars-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Customer Reviews -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <h2 class="text-2xl sm:text-3xl font-bold text-navy-900">รีวิวจากลูกค้าจริง</h2>
+                    <p class="text-slate-500 mt-2 text-sm">ความประทับใจจากผู้ที่ใช้บริการเช่ารถกับ SiamDrive</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                        <div class="flex text-amber-400 text-sm mb-3">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-4">"รถใหม่มาก สะอาด หอม ไม่มีกลิ่นอับ ส่งรถที่สนามบินตรงเวลาเป๊ะ พนักงานอธิบายรายละเอียดชัดเจน คืนเงินมัดจำไวมากครับ"</p>
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 rounded-full bg-navy-900 text-white flex items-center justify-center font-bold text-sm">กน</div>
+                            <div>
+                                <p class="text-sm font-bold text-navy-900">คุณกิตติภพ น.</p>
+                                <p class="text-xs text-slate-400">เช่า Toyota Yaris Ativ</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                        <div class="flex text-amber-400 text-sm mb-3">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-4">"จองผ่านเว็บง่ายดีค่ะ คำนวณราคาให้เห็นชัดเจนเลยว่าต้องจ่ายเท่าไหร่ มีคาร์ซีทให้เช่าด้วย สะดวกสำหรับครอบครัวที่มีเด็กเล็กมากๆ ค่ะ"</p>
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 rounded-full bg-brand-orange text-white flex items-center justify-center font-bold text-sm">พช</div>
+                            <div>
+                                <p class="text-sm font-bold text-navy-900">คุณพิมพ์ชนก ว.</p>
+                                <p class="text-xs text-slate-400">เช่า Isuzu MU-X</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                        <div class="flex text-amber-400 text-sm mb-3">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-4">"ใช้บริการมา 3 รอบแล้วครับ ประทับใจทุกครั้ง ราคาไม่แพงเมื่อเทียบกับคุณภาพรถ เอกสารไม่ยุ่งยาก แนะนำเลยครับ"</p>
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-sm">ธน</div>
+                            <div>
+                                <p class="text-sm font-bold text-navy-900">คุณธนากร ส.</p>
+                                <p class="text-xs text-slate-400">เช่า Honda City Turbo</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CTA Banner -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+                <div class="bg-gradient-to-r from-navy-900 to-brand-blue rounded-3xl p-8 sm:p-12 text-white flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl">
+                    <div class="space-y-2 text-center md:text-left">
+                        <h3 class="text-2xl sm:text-3xl font-bold">ต้องการคำแนะนำ หรือเช่าระยะยาวรายเดือน?</h3>
+                        <p class="text-slate-300 text-sm sm:text-base">ติดต่อแอดมินผ่าน LINE เพื่อรับข้อเสนอราคาพิเศษสำหรับลูกค้าองค์กรและเช่ารายเดือน</p>
+                    </div>
+                    <div class="flex flex-wrap gap-3 justify-center">
+                        <button onclick="showToast('เปิดหน้าแชท LINE Official: @siamdrive (เดโม)', 'info')" class="bg-[#06C755] hover:bg-[#05b34c] text-white font-semibold px-6 py-3.5 rounded-xl shadow-lg transition flex items-center">
+                            <i class="fa-brands fa-line text-xl mr-2"></i> ติดต่อผ่าน LINE
+                        </button>
+                        <button onclick="navigateTo('contact')" class="bg-white/10 hover:bg-white/20 text-white font-semibold px-6 py-3.5 rounded-xl border border-white/20 transition">
+                            ข้อมูลติดต่อร้าน
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PAGE 2: OUR CARS (FLEET) ==================== -->
+        <section id="page-cars" class="page-section hidden py-10 sm:py-14">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-10">
+                    <h1 class="text-3xl sm:text-4xl font-bold text-navy-900">รถเช่าทั้งหมดของเรา</h1>
+                    <p class="text-slate-500 mt-2 text-sm sm:text-base">เลือกรถที่เหมาะกับไลฟ์สไตล์และการเดินทางของคุณ พร้อมให้บริการ 12 รุ่นยอดนิยม</p>
+                </div>
+
+                <!-- Category Filter Pills -->
+                <div class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-10" id="car-filter-buttons">
+                    <button onclick="filterCars('all')" data-cat="all" class="filter-btn active px-5 py-2.5 rounded-full text-sm font-semibold transition bg-navy-900 text-white shadow-md">ทั้งหมด (12)</button>
+                    <button onclick="filterCars('eco')" data-cat="eco" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold transition bg-white text-slate-600 border border-slate-200 hover:border-brand-orange hover:text-brand-orange">รถเก๋ง Eco Car</button>
+                    <button onclick="filterCars('sedan')" data-cat="sedan" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold transition bg-white text-slate-600 border border-slate-200 hover:border-brand-orange hover:text-brand-orange">รถซีดาน</button>
+                    <button onclick="filterCars('suv')" data-cat="suv" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold transition bg-white text-slate-600 border border-slate-200 hover:border-brand-orange hover:text-brand-orange">รถ SUV / PPV</button>
+                    <button onclick="filterCars('van')" data-cat="van" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold transition bg-white text-slate-600 border border-slate-200 hover:border-brand-orange hover:text-brand-orange">รถตู้ VIP</button>
+                </div>
+
+                <!-- Cars Grid -->
+                <div id="all-cars-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PAGE 3: CAR DETAIL & BOOKING FORM ==================== -->
+        <section id="page-detail" class="page-section hidden py-8 sm:py-12">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Back Button -->
+                <button onclick="navigateTo('cars')" class="inline-flex items-center text-sm font-medium text-slate-600 hover:text-brand-orange mb-6 transition">
+                    <i class="fa-solid fa-arrow-left mr-2"></i> กลับไปหน้ารถทั้งหมด
+                </button>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    <!-- Left Column: Car Info & Specs -->
+                    <div class="lg:col-span-7 space-y-6">
+                        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                            <div class="relative aspect-[16/10] bg-slate-100">
+                                <img id="detail-car-img" src="" alt="Car Image" class="w-full h-full object-cover">
+                                <span id="detail-car-badge" class="absolute top-4 left-4 bg-navy-900/90 backdrop-blur text-white text-xs font-semibold px-3.5 py-1.5 rounded-full"></span>
+                            </div>
+                            <div class="p-6 sm:p-8">
+                                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                                    <div>
+                                        <h1 id="detail-car-name" class="text-2xl sm:text-3xl font-bold text-navy-900"></h1>
+                                        <p id="detail-car-year" class="text-sm text-slate-500"></p>
+                                    </div>
+                                    <div class="text-left sm:text-right">
+                                        <span class="text-xs text-slate-500 block">ราคาเริ่มต้น</span>
+                                        <span id="detail-car-price" class="text-2xl sm:text-3xl font-bold text-brand-orange"></span>
+                                        <span class="text-sm text-slate-500">/ วัน</span>
+                                    </div>
+                                </div>
+
+                                <!-- Specs Grid -->
+                                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 my-6">
+                                    <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-100 text-center">
+                                        <i class="fa-solid fa-gears text-brand-orange text-lg mb-1"></i>
+                                        <p class="text-[11px] text-slate-500">ระบบเกียร์</p>
+                                        <p id="detail-spec-gear" class="text-sm font-bold text-navy-900"></p>
+                                    </div>
+                                    <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-100 text-center">
+                                        <i class="fa-solid fa-users text-brand-orange text-lg mb-1"></i>
+                                        <p class="text-[11px] text-slate-500">จำนวนที่นั่ง</p>
+                                        <p id="detail-spec-seats" class="text-sm font-bold text-navy-900"></p>
+                                    </div>
+                                    <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-100 text-center">
+                                        <i class="fa-solid fa-gas-pump text-brand-orange text-lg mb-1"></i>
+                                        <p class="text-[11px] text-slate-500">เชื้อเพลิง</p>
+                                        <p id="detail-spec-fuel" class="text-sm font-bold text-navy-900"></p>
+                                    </div>
+                                    <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-100 text-center">
+                                        <i class="fa-solid fa-gauge-high text-brand-orange text-lg mb-1"></i>
+                                        <p class="text-[11px] text-slate-500">ขนาดเครื่องยนต์</p>
+                                        <p id="detail-spec-engine" class="text-sm font-bold text-navy-900"></p>
+                                    </div>
+                                </div>
+
+                                <div class="space-y-4">
+                                    <h3 class="font-bold text-navy-900 text-base border-b border-slate-100 pb-2">รายละเอียดและอุปกรณ์ภายในรถ</h3>
+                                    <div id="detail-features" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm text-slate-600">
+                                        <!-- Populated by JS -->
+                                    </div>
+                                </div>
+
+                                <div class="mt-6 bg-blue-50 border border-blue-100 rounded-xl p-4 text-sm text-blue-900 flex items-start space-x-3">
+                                    <i class="fa-solid fa-circle-info text-blue-600 mt-0.5 text-lg"></i>
+                                    <div>
+                                        <p class="font-semibold">เงื่อนไขเงินมัดจำรถคันนี้</p>
+                                        <p class="text-xs sm:text-sm text-blue-800/80 mt-0.5">มัดจำตัวรถ <span id="detail-deposit-text" class="font-bold"></span> บาท (ชำระวันรับรถ และรับคืนเต็มจำนวนทันทีในวันคืนรถ เมื่อรถอยู่ในสภาพปกติ)</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Auto-Calculate Booking Form -->
+                    <div class="lg:col-span-5">
+                        <div class="bg-white rounded-2xl shadow-xl border border-slate-200 p-6 sm:p-8 sticky top-24">
+                            <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-5">
+                                <div>
+                                    <h2 class="text-xl font-bold text-navy-900">ฟอร์มจองรถอัตโนมัติ</h2>
+                                    <p class="text-xs text-slate-500">คำนวณราคาเรียลไทม์ ไม่มีค่าธรรมเนียมแอบแฝง</p>
+                                </div>
+                                <div class="w-10 h-10 bg-orange-50 text-brand-orange rounded-xl flex items-center justify-center">
+                                    <i class="fa-solid fa-calculator text-lg"></i>
+                                </div>
+                            </div>
+
+                            <form id="booking-form" onsubmit="handleBookingSubmit(event)" class="space-y-4">
+                                <!-- Date & Time Pickers -->
+                                <div class="grid grid-cols-2 gap-3">
+                                    <div>
+                                        <label class="block text-xs font-semibold text-slate-700 mb-1">วันรับรถ *</label>
+                                        <input type="date" id="book-pickup-date" required onchange="validateAndCalculate()" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm focus:ring-2 focus:ring-brand-orange outline-none">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-semibold text-slate-700 mb-1">เวลารับรถ *</label>
+                                        <select id="book-pickup-time" onchange="calculateTotal()" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm focus:ring-2 focus:ring-brand-orange outline-none">
+                                            <option value="08:00">08:00 น.</option>
+                                            <option value="09:00">09:00 น.</option>
+                                            <option value="10:00" selected>10:00 น.</option>
+                                            <option value="12:00">12:00 น.</option>
+                                            <option value="14:00">14:00 น.</option>
+                                            <option value="16:00">16:00 น.</option>
+                                            <option value="18:00">18:00 น.</option>
+                                            <option value="20:00">20:00 น.</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-2 gap-3">
+                                    <div>
+                                        <label class="block text-xs font-semibold text-slate-700 mb-1">วันคืนรถ *</label>
+                                        <input type="date" id="book-return-date" required onchange="validateAndCalculate()" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm focus:ring-2 focus:ring-brand-orange outline-none">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-semibold text-slate-700 mb-1">เวลาคืนรถ *</label>
+                                        <select id="book-return-time" onchange="calculateTotal()" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm focus:ring-2 focus:ring-brand-orange outline-none">
+                                            <option value="08:00">08:00 น.</option>
+                                            <option value="09:00">09:00 น.</option>
+                                            <option value="10:00" selected>10:00 น.</option>
+                                            <option value="12:00">12:00 น.</option>
+                                            <option value="14:00">14:00 น.</option>
+                                            <option value="16:00">16:00 น.</option>
+                                            <option value="18:00">18:00 น.</option>
+                                            <option value="20:00">20:00 น.</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <!-- Location -->
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1">สถานที่รับ-คืนรถ</label>
+                                    <select id="book-location" onchange="calculateTotal()" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 text-sm focus:ring-2 focus:ring-brand-orange outline-none">
+                                        <option value="0" data-label="สนามบิน (รับ-ส่งฟรี)">สนามบินหลัก (รับ-ส่งฟรี)</option>
+                                        <option value="0" data-label="สำนักงานใหญ่ / ในเมือง (ฟรี)">สำนักงานใหญ่ / ในเมือง (ฟรี)</option>
+                                        <option value="300" data-label="ส่งที่โรงแรม/ที่พัก (+300 บาท)">ส่งที่โรงแรม / ที่พัก (+300 บาท)</option>
+                                        <option value="500" data-label="ต่างอำเภอ / ท่าเรือ (+500 บาท)">ต่างอำเภอ / ท่าเรือ (+500 บาท)</option>
+                                    </select>
+                                </div>
+
+                                <!-- Extra Options -->
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-2">บริการเสริมเพิ่มเติม</label>
+                                    <div class="space-y-2">
+                                        <label class="flex items-center justify-between p-2.5 bg-slate-50 border border-slate-200 rounded-xl cursor-pointer hover:bg-slate-100 transition">
+                                            <div class="flex items-center space-x-2.5">
+                                                <input type="checkbox" id="opt-carseat" value="150" onchange="calculateTotal()" class="w-4 h-4 text-brand-orange rounded focus:ring-brand-orange">
+                                                <span class="text-sm text-slate-700">คาร์ซีทเด็ก (Child Seat)</span>
+                                            </div>
+                                            <span class="text-xs font-semibold text-slate-500">+150 บ./วัน</span>
+                                        </label>
+                                        <label class="flex items-center justify-between p-2.5 bg-slate-50 border border-slate-200 rounded-xl cursor-pointer hover:bg-slate-100 transition">
+                                            <div class="flex items-center space-x-2.5">
+                                                <input type="checkbox" id="opt-insurance" value="250" onchange="calculateTotal()" class="w-4 h-4 text-brand-orange rounded focus:ring-brand-orange">
+                                                <span class="text-sm text-slate-700">ประกันเสริมไร้ค่าเสียหายส่วนแรก</span>
+                                            </div>
+                                            <span class="text-xs font-semibold text-slate-500">+250 บ./วัน</span>
+                                        </label>
+                                        <label class="flex items-center justify-between p-2.5 bg-slate-50 border border-slate-200 rounded-xl cursor-pointer hover:bg-slate-100 transition">
+                                            <div class="flex items-center space-x-2.5">
+                                                <input type="checkbox" id="opt-driver" value="800" onchange="calculateTotal()" class="w-4 h-4 text-brand-orange rounded focus:ring-brand-orange">
+                                                <span class="text-sm text-slate-700">พนักงานขับรถมืออาชีพ</span>
+                                            </div>
+                                            <span class="text-xs font-semibold text-slate-500">+800 บ./วัน</span>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <!-- Price Summary Box -->
+                                <div class="bg-navy-900 text-white rounded-2xl p-4 space-y-2 text-sm shadow-inner">
+                                    <div class="flex justify-between text-slate-300">
+                                        <span>ค่าเช่ารถ (<span id="sum-days">1</span> วัน x <span id="sum-rate">0</span> บ.)</span>
+                                        <span id="sum-car-total" class="font-medium">0 บ.</span>
+                                    </div>
+                                    <div class="flex justify-between text-slate-300" id="row-location-fee">
+                                        <span>ค่าบริการรับ-ส่งรถ</span>
+                                        <span id="sum-location-fee" class="font-medium">0 บ.</span>
+                                    </div>
+                                    <div class="flex justify-between text-slate-300" id="row-extras-fee">
+                                        <span>ค่าบริการเสริมรวม</span>
+                                        <span id="sum-extras-total" class="font-medium">0 บ.</span>
+                                    </div>
+                                    <div class="flex justify-between text-amber-300 text-xs pt-1 border-t border-slate-700">
+                                        <span>เงินมัดจำ (รับคืนวันส่งรถ)</span>
+                                        <span id="sum-deposit">0 บ.</span>
+                                    </div>
+                                    <div class="flex justify-between items-baseline pt-2 border-t border-slate-700">
+                                        <span class="font-bold text-base">ยอดรวมค่าเช่าสุทธิ</span>
+                                        <span id="sum-grand-total" class="text-2xl font-bold text-brand-orange">0 บ.</span>
+                                    </div>
+                                    <p class="text-[11px] text-slate-400 text-right">* ยอดรวมไม่รวมเงินมัดจำตัวรถที่รับคืนได้</p>
+                                </div>
+
+                                <!-- Customer Info -->
+                                <div class="space-y-3 pt-2">
+                                    <h4 class="text-xs font-bold text-slate-500 uppercase tracking-wider">ข้อมูลผู้จอง</h4>
+                                    <input type="text" id="cust-name" required placeholder="ชื่อ - นามสกุล *" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-brand-orange outline-none">
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                        <input type="tel" id="cust-phone" required placeholder="เบอร์โทรศัพท์ *" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-brand-orange outline-none">
+                                        <input type="text" id="cust-line" required placeholder="LINE ID *" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-brand-orange outline-none">
+                                    </div>
+                                    <input type="email" id="cust-email" placeholder="อีเมล (สำหรับรับใบยืนยัน)" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-brand-orange outline-none">
+                                </div>
+
+                                <button type="submit" class="w-full bg-brand-orange hover:bg-brand-orangeHover text-white font-bold py-3.5 rounded-xl shadow-lg transition flex items-center justify-center text-base">
+                                    <i class="fa-solid fa-check-circle mr-2"></i> ยืนยันการจองรถ
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PAGE 4: TERMS & CONDITIONS ==================== -->
+        <section id="page-terms" class="page-section hidden py-12 sm:py-16">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <span class="inline-block px-3 py-1 rounded-full bg-orange-100 text-brand-orange text-xs font-semibold mb-3">ข้อตกลงและนโยบาย</span>
+                    <h1 class="text-3xl sm:text-4xl font-bold text-navy-900">เงื่อนไขการเช่ารถ</h1>
+                    <p class="text-slate-500 mt-2 text-sm sm:text-base">รายละเอียดโปร่งใส ชัดเจน เพื่อความเข้าใจที่ตรงกันก่อนออกเดินทาง</p>
+                </div>
+
+                <div class="space-y-4">
+                    <!-- Accordion 1 -->
+                    <div class="accordion-item active bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                        <button onclick="toggleAccordion(this)" class="w-full flex justify-between items-center p-5 sm:p-6 text-left font-bold text-navy-900 hover:bg-slate-50 transition">
+                            <span class="flex items-center"><i class="fa-solid fa-id-card text-brand-orange mr-3 w-6 text-center"></i> 1. เอกสารที่ต้องใช้ในการเช่ารถ</span>
+                            <i class="fa-solid fa-chevron-down accordion-icon text-slate-400"></i>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="px-6 pb-6 text-sm text-slate-600 space-y-2 border-t border-slate-100 pt-4 leading-relaxed">
+                                <p>• <strong>บัตรประจำตัวประชาชน</strong> หรือ หนังสือเดินทาง (Passport) ตัวจริงที่ยังไม่หมดอายุ</p>
+                                <p>• <strong>ใบอนุญาตขับขี่รถยนต์</strong> ตัวจริง (อายุไม่ต่ำกว่า 21 ปีบริบูรณ์ และมีอายุใบขับขี่อย่างน้อย 1 ปี)</p>
+                                <p>• <strong>ตั๋วเครื่องบินไป-กลับ</strong> (กรณีรับรถที่สนามบิน) หรือบัตรเครดิต/สลิปเงินเดือนสำหรับยืนยันตัวตนเพิ่มเติม</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Accordion 2 -->
+                    <div class="accordion-item bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                        <button onclick="toggleAccordion(this)" class="w-full flex justify-between items-center p-5 sm:p-6 text-left font-bold text-navy-900 hover:bg-slate-50 transition">
+                            <span class="flex items-center"><i class="fa-solid fa-wallet text-brand-orange mr-3 w-6 text-center"></i> 2. เงื่อนไขการชำระเงินและเงินมัดจำ</span>
+                            <i class="fa-solid fa-chevron-down accordion-icon text-slate-400"></i>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="px-6 pb-6 text-sm text-slate-600 space-y-2 border-t border-slate-100 pt-4 leading-relaxed">
+                                <p>• ชำระค่ามัดจำจองล่วงหน้า <strong>500 - 1,000 บาท</strong> เพื่อล็อกคิวรถ</p>
+                                <p>• ค่าเช่าส่วนที่เหลือและเงินประกันความเสียหาย (เงินมัดจำตัวรถ 2,000 - 5,000 บาทตามรุ่นรถ) ชำระเต็มจำนวนในวันรับรถ</p>
+                                <p>• เงินมัดจำตัวรถจะโอนคืนให้ลูกค้าเต็มจำนวนทันทีในวันคืนรถ หลังจากเจ้าหน้าที่ตรวจสอบสภาพรถเรียบร้อยแล้ว</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Accordion 3 -->
+                    <div class="accordion-item bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                        <button onclick="toggleAccordion(this)" class="w-full flex justify-between items-center p-5 sm:p-6 text-left font-bold text-navy-900 hover:bg-slate-50 transition">
+                            <span class="flex items-center"><i class="fa-solid fa-gas-pump text-brand-orange mr-3 w-6 text-center"></i> 3. นโยบายน้ำมันเชื้อเพลิง</span>
+                            <i class="fa-solid fa-chevron-down accordion-icon text-slate-400"></i>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="px-6 pb-6 text-sm text-slate-600 space-y-2 border-t border-slate-100 pt-4 leading-relaxed">
+                                <p>• ทางร้านใช้นโยบาย <strong>รับเต็มถัง - คืนเต็มถัง (Full to Full)</strong> หรือระดับน้ำมันเท่าตอนรับรถ</p>
+                                <p>• กรณีคืนรถโดยระดับน้ำมันน้อยกว่าตอนรับรถ จะมีค่าบริการเติมน้ำมันตามจริงบวกค่าบริการ 200 บาท</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Accordion 4 -->
+                    <div class="accordion-item bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                        <button onclick="toggleAccordion(this)" class="w-full flex justify-between items-center p-5 sm:p-6 text-left font-bold text-navy-900 hover:bg-slate-50 transition">
+                            <span class="flex items-center"><i class="fa-solid fa-calendar-xmark text-brand-orange mr-3 w-6 text-center"></i> 4. นโยบายการยกเลิกและเลื่อนวันเดินทาง</span>
+                            <i class="fa-solid fa-chevron-down accordion-icon text-slate-400"></i>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="px-6 pb-6 text-sm text-slate-600 space-y-2 border-t border-slate-100 pt-4 leading-relaxed">
+                                <p>• แจ้งเลื่อนวันเดินทางล่วงหน้าอย่างน้อย <strong>48 ชั่วโมง</strong> ก่อนเวลารับรถ สามารถเลื่อนได้ฟรี 1 ครั้ง (ขึ้นอยู่กับคิวรถว่าง)</p>
+                                <p>• กรณียกเลิกก่อนรับรถน้อยกว่า 24 ชั่วโมง ทางร้านขอสงวนสิทธิ์ในการคืนเงินมัดจำจอง</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Accordion 5 -->
+                    <div class="accordion-item bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                        <button onclick="toggleAccordion(this)" class="w-full flex justify-between items-center p-5 sm:p-6 text-left font-bold text-navy-900 hover:bg-slate-50 transition">
+                            <span class="flex items-center"><i class="fa-solid fa-shield-halved text-brand-orange mr-3 w-6 text-center"></i> 5. การประกันภัยและอุบัติเหตุ</span>
+                            <i class="fa-solid fa-chevron-down accordion-icon text-slate-400"></i>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="px-6 pb-6 text-sm text-slate-600 space-y-2 border-t border-slate-100 pt-4 leading-relaxed">
+                                <p>• รถทุกคันมาพร้อมประกันภัยชั้น 1 (มีค่าเสียหายส่วนแรกกรณีเป็นฝ่ายผิดหรือไม่มีคู่กรณี)</p>
+                                <p>• สามารถซื้อ <strong>ประกันเสริมไร้ค่าเสียหายส่วนแรก (Zero Deductible)</strong> เพิ่มเพียง 250 บาท/วัน เพื่อความสบายใจสูงสุด</p>
+                                <p>• ห้ามสูบบุหรี่ นำสัตว์เลี้ยง หรือของมีกลิ่นแรงขึ้นรถโดยเด็ดขาด (หากฝ่าฝืนมีค่าปรับทำความสะอาด 2,000 บาท)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PAGE 5: CONTACT US ==================== -->
+        <section id="page-contact" class="page-section hidden py-12 sm:py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <h1 class="text-3xl sm:text-4xl font-bold text-navy-900">ติดต่อเรา</h1>
+                    <p class="text-slate-500 mt-2 text-sm sm:text-base">พร้อมให้บริการและตอบคำถามทุกวัน สอบถามคิวรถว่างหรือขอใบเสนอราคาได้ทันที</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                    <!-- Contact Info Cards -->
+                    <div class="lg:col-span-5 space-y-4">
+                        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex items-start space-x-4">
+                            <div class="w-12 h-12 bg-orange-50 text-brand-orange rounded-xl flex items-center justify-center text-xl shrink-0">
+                                <i class="fa-solid fa-phone-volume"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-navy-900">โทรศัพท์ติดต่อ (สายด่วน 24 ชม.)</h3>
+                                <p class="text-lg font-bold text-brand-orange mt-1">089-123-4567</p>
+                                <p class="text-xs text-slate-500">โทรได้ตลอดเวลาสำหรับจองด่วนหรือแจ้งเหตุฉุกเฉิน</p>
+                            </div>
+                        </div>
+                        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex items-start space-x-4">
+                            <div class="w-12 h-12 bg-emerald-50 text-[#06C755] rounded-xl flex items-center justify-center text-2xl shrink-0">
+                                <i class="fa-brands fa-line"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-navy-900">LINE Official Account</h3>
+                                <p class="text-base font-bold text-navy-900 mt-1">@siamdrive</p>
+                                <p class="text-xs text-slate-500">ช่องทางตอบกลับเร็วที่สุด พร้อมส่งรูปคันจริงให้เลือก</p>
+                            </div>
+                        </div>
+                        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex items-start space-x-4">
+                            <div class="w-12 h-12 bg-blue-50 text-brand-blue rounded-xl flex items-center justify-center text-xl shrink-0">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-navy-900">ที่ตั้งสำนักงาน</h3>
+                                <p class="text-sm text-slate-600 mt-1">123/45 ถนนตลาดใหม่ ตำบลตลาด อำเภอเมืองสุราษฎร์ธานี จังหวัดสุราษฎร์ธานี 84000</p>
+                                <p class="text-xs text-slate-500 mt-1">เปิดทำการทุกวัน: 07:00 - 21:00 น.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contact Form -->
+                    <div class="lg:col-span-7">
+                        <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-sm">
+                            <h3 class="text-xl font-bold text-navy-900 mb-5">ส่งข้อความสอบถาม</h3>
+                            <form onsubmit="handleContactSubmit(event)" class="space-y-4">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-xs font-semibold text-slate-600 mb-1">ชื่อผู้ติดต่อ *</label>
+                                        <input type="text" required class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-brand-orange outline-none" placeholder="ระบุชื่อของคุณ">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-semibold text-slate-600 mb-1">เบอร์โทร หรือ LINE ID *</label>
+                                        <input type="text" required class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-brand-orange outline-none" placeholder="เพื่อให้แอดมินติดต่อกลับ">
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-600 mb-1">หัวข้อที่ต้องการสอบถาม</label>
+                                    <select class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-brand-orange outline-none">
+                                        <option>สอบถามคิวรถว่าง / ราคาเช่ารายวัน</option>
+                                        <option>เช่ารถรายเดือน / ลูกค้าองค์กร</option>
+                                        <option>บริการรับ-ส่งสนามบิน</option>
+                                        <option>เรื่องอื่นๆ</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-600 mb-1">ข้อความ *</label>
+                                    <textarea rows="4" required class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-brand-orange outline-none" placeholder="ระบุรายละเอียด เช่น รุ่นรถที่สนใจ หรือวันที่ต้องการเช่า..."></textarea>
+                                </div>
+                                <button type="submit" class="bg-navy-900 hover:bg-navy-800 text-white font-semibold px-8 py-3 rounded-xl shadow-md transition">
+                                    <i class="fa-solid fa-paper-plane mr-2"></i> ส่งข้อความ
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Map Placeholder -->
+                <div class="mt-10 bg-slate-200 rounded-2xl overflow-hidden border border-slate-300 h-72 relative flex items-center justify-center">
+                    <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=1600&q=60" class="w-full h-full object-cover opacity-60" alt="Map Location">
+                    <div class="absolute inset-0 bg-navy-900/20 flex items-center justify-center p-4">
+                        <div class="bg-white/95 backdrop-blur px-6 py-4 rounded-2xl shadow-xl text-center border border-slate-200">
+                            <i class="fa-solid fa-map-location-dot text-3xl text-brand-orange mb-2"></i>
+                            <h4 class="font-bold text-navy-900">SiamDrive สำนักงานใหญ่ (สุราษฎร์ธานี)</h4>
+                            <p class="text-xs text-slate-500 mt-0.5">พื้นที่จำลองสำหรับฝัง Google Maps จริงของลูกค้า</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-navy-950 text-slate-300 pt-14 pb-8 border-t border-slate-800 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-slate-800">
+                <div class="space-y-4">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-9 h-9 bg-brand-orange rounded-lg flex items-center justify-center">
+                            <i class="fa-solid fa-car-side text-white"></i>
+                        </div>
+                        <span class="text-xl font-bold text-white">Siam<span class="text-brand-orange">Drive</span></span>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        บริการรถเช่าคุณภาพมาตรฐาน รถใหม่สะอาด ประกันภัยชั้น 1 ทุกคัน พร้อมส่งมอบความประทับใจในทุกการเดินทางของคุณ
+                    </p>
+                    <!-- SSL Badge -->
+                    <div class="inline-flex items-center bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-emerald-400">
+                        <i class="fa-solid fa-lock mr-2"></i> HTTPS Secured (SSL 256-bit)
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold mb-4">เมนูลัด</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><button onclick="navigateTo('home')" class="hover:text-brand-orange transition">หน้าแรก</button></li>
+                        <li><button onclick="navigateTo('cars')" class="hover:text-brand-orange transition">รถเช่าทั้งหมด (12 คัน)</button></li>
+                        <li><button onclick="navigateTo('terms')" class="hover:text-brand-orange transition">เงื่อนไขการเช่า</button></li>
+                        <li><button onclick="navigateTo('contact')" class="hover:text-brand-orange transition">ติดต่อเรา</button></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold mb-4">ประเภทรถให้บริการ</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><button onclick="navigateTo('cars'); filterCars('eco')" class="hover:text-brand-orange transition">รถเก๋ง Eco Car</button></li>
+                        <li><button onclick="navigateTo('cars'); filterCars('sedan')" class="hover:text-brand-orange transition">รถซีดาน (Sedan)</button></li>
+                        <li><button onclick="navigateTo('cars'); filterCars('suv')" class="hover:text-brand-orange transition">รถ SUV / PPV</button></li>
+                        <li><button onclick="navigateTo('cars'); filterCars('van')" class="hover:text-brand-orange transition">รถตู้ VIP</button></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold mb-4">ติดต่อสอบถาม</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex items-center"><i class="fa-solid fa-phone text-brand-orange w-5"></i> 089-123-4567</li>
+                        <li class="flex items-center"><i class="fa-brands fa-line text-[#06C755] w-5"></i> @siamdrive</li>
+                        <li class="flex items-center"><i class="fa-solid fa-envelope text-brand-orange w-5"></i> booking@siamdrive-demo.com</li>
+                        <li class="flex items-center"><i class="fa-solid fa-clock text-slate-400 w-5"></i> เปิดทุกวัน 07:00 - 21:00 น.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-500 gap-4">
+                <p>© 2026 SiamDrive Car Rental. All rights reserved. (Demo Template Package 4,900 THB)</p>
+                <p>ออกแบบและรองรับการแสดงผลทุกหน้าจอ (Responsive 100%)</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Action Buttons (LINE & Phone) -->
+    <div class="fixed bottom-5 right-5 z-30 flex flex-col space-y-3">
+        <a href="tel:0891234567" class="w-12 h-12 sm:w-14 sm:h-14 bg-brand-orange hover:bg-brand-orangeHover text-white rounded-full shadow-xl flex items-center justify-center text-xl transition transform hover:scale-110" title="โทรด่วน">
+            <i class="fa-solid fa-phone"></i>
+        </a>
+        <button onclick="showToast('เปิดหน้าแชท LINE Official: @siamdrive (เดโม)', 'info')" class="w-12 h-12 sm:w-14 sm:h-14 bg-[#06C755] hover:bg-[#05b34c] text-white rounded-full shadow-xl flex items-center justify-center text-2xl sm:text-3xl transition transform hover:scale-110" title="แอด LINE">
+            <i class="fa-brands fa-line"></i>
+        </button>
+    </div>
+
+    <!-- Booking Confirmation Modal -->
+    <div id="booking-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-950/75 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl shadow-2xl max-w-lg w-full overflow-hidden animate-[fadeIn_0.25s_ease-out]">
+            <div class="bg-navy-900 text-white px-6 py-5 flex justify-between items-center">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-emerald-500/20 text-emerald-400 rounded-full flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-check"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-lg">สรุปรายการจองรถสำเร็จ</h3>
+                        <p class="text-xs text-slate-300" id="modal-booking-id">รหัสจอง: SD-20260001</p>
+                    </div>
+                </div>
+                <button onclick="closeBookingModal()" class="text-slate-400 hover:text-white p-1">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+
+            <div class="p-6 space-y-4">
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-sm space-y-2" id="modal-summary-content">
+                    <!-- Populated by JS -->
+                </div>
+
+                <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-amber-800 flex items-start space-x-2">
+                    <i class="fa-solid fa-circle-info mt-0.5"></i>
+                    <p><strong>หมายเหตุ (ระบบเดโม):</strong> ปุ่มด้านล่างเป็นการจำลองการส่งข้อมูลแจ้งเตือนเข้า LINE Official ของร้านค้าทันที สามารถคัดลอกข้อความเพื่อนำไปใช้งานจริงได้</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                    <button onclick="copyBookingText()" class="bg-slate-100 hover:bg-slate-200 text-navy-900 font-semibold py-3 rounded-xl transition flex items-center justify-center text-sm">
+                        <i class="fa-regular fa-copy mr-2"></i> คัดลอกรายละเอียด
+                    </button>
+                    <button onclick="simulateLineNotify()" class="bg-[#06C755] hover:bg-[#05b34c] text-white font-semibold py-3 rounded-xl shadow-md transition flex items-center justify-center text-sm">
+                        <i class="fa-brands fa-line text-lg mr-2"></i> ส่งแจ้งเตือนเข้า LINE ร้าน
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed top-24 left-1/2 transform -translate-x-1/2 z-50 hidden bg-navy-900 text-white px-5 py-3 rounded-xl shadow-2xl border border-slate-700 text-sm font-medium flex items-center space-x-2.5 max-w-[90vw]">
+        <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-400"></i>
+        <span id="toast-msg">ข้อความแจ้งเตือน</span>
+    </div>
+
+    </div>
+
+    <!-- Application JavaScript -->
+    <script>
+        // ==================== DATA: 12 RENTAL CARS ====================
+        const carsData = [
+            {
+                id: 1,
+                name: 'Toyota Yaris Ativ',
+                category: 'eco',
+                categoryName: 'Eco Car',
+                year: '2024',
+                price: 990,
+                deposit: 2000,
+                gear: 'ออโต้ (CVT)',
+                seats: '5 ที่นั่ง',
+                fuel: 'เบนซิน / E20',
+                engine: '1,200 cc',
+                image: 'https://images.unsplash.com/photo-1590362891991-f776e747a588?auto=format&fit=crop&w=800&q=80',
+                features: ['Apple CarPlay / Android Auto', 'กล้องมองหลัง', 'ประหยัดน้ำมันสูงสุด 23.3 กม./ลิตร', 'ประกันภัยชั้น 1'],
+                featured: true
+            },
+            {
+                id: 2,
+                name: 'Honda City Turbo',
+                category: 'sedan',
+                categoryName: 'รถซีดาน',
+                year: '2024',
+                price: 1190,
+                deposit: 3000,
+                gear: 'ออโต้ (CVT)',
+                seats: '5 ที่นั่ง',
+                fuel: 'เบนซิน / E20',
+                engine: '1,000 cc Turbo',
+                image: 'https://images.unsplash.com/photo-1617469767053-d3b523a0b982?auto=format&fit=crop&w=800&q=80',
+                features: ['เครื่องยนต์ Turbo อัตราเร่งดี', 'กล้องมองหลังปรับมุมมองได้', 'แอร์เย็นฉ่ำพร้อมช่อง USB', 'ประกันภัยชั้น 1'],
+                featured: true
+            },
+            {
+                id: 3,
+                name: 'Mazda 2 Sedan',
+                category: 'eco',
+                categoryName: 'Eco Car',
+                year: '2023',
+                price: 950,
+                deposit: 2000,
+                gear: 'ออโต้ 6 สปีด',
+                seats: '5 ที่นั่ง',
+                fuel: 'เบนซิน',
+                engine: '1,300 cc',
+                image: 'https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?auto=format&fit=crop&w=800&q=80',
+                features: ['ช่วงล่างหนึบขับสนุก', 'Bluetooth เชื่อมต่อไร้สาย', 'ขนาดกะทัดรัด จอดง่าย', 'ประกันภัยชั้น 1'],
+                featured: false
+            },
+            {
+                id: 4,
+                name: 'Nissan Almera Turbo',
+                category: 'eco',
+                categoryName: 'Eco Car',
+                year: '2024',
+                price: 950,
+                deposit: 2000,
+                gear: 'ออโต้ (XTRONIC)',
+                seats: '5 ที่นั่ง',
+                fuel: 'เบนซิน / E20',
+                engine: '1,000 cc Turbo',
+                image: 'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=800&q=80',
+                features: ['กล้องรอบคัน 360 องศา', 'ห้องโดยสารกว้างขวาง', 'ระบบเตือนจุดอับสายตา', 'ประกันภัยชั้น 1'],
+                featured: false
+            },
+            {
+                id: 5,
+                name: 'Toyota Corolla Altis',
+                category: 'sedan',
+                categoryName: 'รถซีดาน',
+                year: '2023',
+                price: 1490,
+                deposit: 3000,
+                gear: 'ออโต้ (CVT)',
+                seats: '5 ที่นั่ง',
+                fuel: 'ไฮบริด / เบนซิน',
+                engine: '1,800 cc',
+                image: 'https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?auto=format&fit=crop&w=800&q=80',
+                features: ['นั่งสบายระดับผู้บริหาร', 'ระบบความปลอดภัย Toyota Safety Sense', 'แอร์ตอนหลัง', 'ประกันภัยชั้น 1'],
+                featured: false
+            },
+            {
+                id: 6,
+                name: 'Honda Civic FE',
+                category: 'sedan',
+                categoryName: 'รถซีดาน',
+                year: '2024',
+                price: 1890,
+                deposit: 4000,
+                gear: 'ออโต้ (CVT)',
+                seats: '5 ที่นั่ง',
+                fuel: 'เบนซิน / E85',
+                engine: '1,500 cc Turbo',
+                image: 'https://images.unsplash.com/photo-1606611013016-969c19ba27bb?auto=format&fit=crop&w=800&q=80',
+                features: ['ดีไซน์สปอร์ตพรีเมียม', 'Honda Sensing เต็มระบบ', 'Wireless Apple CarPlay', 'ประกันภัยชั้น 1'],
+                featured: false
+            },
+            {
+                id: 7,
+                name: 'Toyota Veloz',
+                category: 'suv',
+                categoryName: 'SUV / PPV',
+                year: '2024',
+                price: 1590,
+                deposit: 3000,
+                gear: 'ออโต้ (CVT)',
+                seats: '7 ที่นั่ง',
+                fuel: 'เบนซิน / E20',
+                engine: '1,500 cc',
+                image: 'https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=800&q=80',
+                features: ['เบาะ 3 แถว พับเรียบได้', 'เหมาะสำหรับครอบครัวและสัมภาระ', 'กล้องมองรอบคัน 360 องศา', 'ประกันภัยชั้น 1'],
+                featured: true
+            },
+            {
+                id: 8,
+                name: 'Isuzu MU-X',
+                category: 'suv',
+                categoryName: 'SUV / PPV',
+                year: '2024',
+                price: 2290,
+                deposit: 5000,
+                gear: 'ออโต้ 6 สปีด',
+                seats: '7 ที่นั่ง',
+                fuel: 'ดีเซล',
+                engine: '1,900 cc',
+                image: 'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=800&q=80',
+                features: ['ลุยได้ทุกสภาพถนน ขึ้นเขา-ทะเล', 'ประหยัดน้ำมันดีเซล', 'เบาะหนังแท้ปรับไฟฟ้า', 'ประกันภัยชั้น 1'],
+                featured: true
+            },
+            {
+                id: 9,
+                name: 'Toyota Fortuner Legender',
+                category: 'suv',
+                categoryName: 'SUV / PPV',
+                year: '2024',
+                price: 2490,
+                deposit: 5000,
+                gear: 'ออโต้ 6 สปีด',
+                seats: '7 ที่นั่ง',
+                fuel: 'ดีเซล',
+                engine: '2,400 cc',
+                image: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=800&q=80',
+                features: ['เครื่องเสียง JBL รอบคัน', 'ฝาท้ายไฟฟ้า Kick Sensor', 'ภาพลักษณ์หรูหราทรงพลัง', 'ประกันภัยชั้น 1'],
+                featured: false
+            },
+            {
+                id: 10,
+                name: 'Honda HR-V e:HEV',
+                category: 'suv',
+                categoryName: 'SUV / PPV',
+                year: '2023',
+                price: 1690,
+                deposit: 3000,
+                gear: 'ออโต้ (E-CVT)',
+                seats: '5 ที่นั่ง',
+                fuel: 'ไฮบริด',
+                engine: '1,500 cc Hybrid',
+                image: 'https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=800&q=80',
+                features: ['หลังคากระจก Panoramic', 'ประหยัดน้ำมันสูงสุด', 'เบาะ Magic Seat พับได้หลากสไตล์', 'ประกันภัยชั้น 1'],
+                featured: false
+            },
+            {
+                id: 11,
+                name: 'Hyundai H-1 Touring',
+                category: 'van',
+                categoryName: 'รถตู้ VIP',
+                year: '2023',
+                price: 2800,
+                deposit: 5000,
+                gear: 'ออโต้ 5 สปีด',
+                seats: '11 ที่นั่ง',
+                fuel: 'ดีเซล',
+                engine: '2,500 cc',
+                image: 'https://images.unsplash.com/photo-1563720223185-11003d516935?auto=format&fit=crop&w=800&q=80',
+                features: ['ประตูสไลด์ไฟฟ้า 2 ด้าน', 'กว้างขวาง นั่งสบาย 11 ท่าน', 'แอร์แยกส่วนเย็นทั่วทั้งคัน', 'ประกันภัยชั้น 1'],
+                featured: false
+            },
+            {
+                id: 12,
+                name: 'Toyota Commuter VIP',
+                category: 'van',
+                categoryName: 'รถตู้ VIP',
+                year: '2024',
+                price: 3200,
+                deposit: 5000,
+                gear: 'ออโต้ 6 สปีด',
+                seats: '9 ที่นั่ง VIP',
+                fuel: 'ดีเซล',
+                engine: '2,800 cc',
+                image: 'https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=800&q=80',
+                features: ['เบาะ VIP กัปตันซีท นวดได้', 'ทีวี + เครื่องเสียงคาราโอเกะ', 'Wi-Fi ฟรีบนรถ', 'ประกันภัยชั้น 1'],
+                featured: false
+            }
+        ];
+
+        // State
+        let selectedCar = carsData[0];
+        let latestBookingText = '';
+
+        // ==================== INITIALIZATION ====================
+        window.onload = function() {
+            initDefaultDates();
+            renderFeaturedCars();
+            renderAllCars('all');
+        };
+
+        // Set default pickup = today, return = tomorrow
+        function initDefaultDates() {
+            const today = new Date();
+            const tomorrow = new Date(today);
+            tomorrow.setDate(tomorrow.getDate() + 1);
+
+            const fmt = (d) => d.toISOString().split('T')[0];
+
+            const qPickup = document.getElementById('quick-pickup-date');
+            const qReturn = document.getElementById('quick-return-date');
+            const bPickup = document.getElementById('book-pickup-date');
+            const bReturn = document.getElementById('book-return-date');
+
+            [qPickup, bPickup].forEach(el => {
+                if (el) {
+                    el.min = fmt(today);
+                    el.value = fmt(today);
+                }
+            });
+            [qReturn, bReturn].forEach(el => {
+                if (el) {
+                    el.min = fmt(today);
+                    el.value = fmt(tomorrow);
+                }
+            });
+        }
+
+        // ==================== NAVIGATION (SPA) ====================
+        function navigateTo(pageId) {
+            document.querySelectorAll('.page-section').forEach(sec => sec.classList.add('hidden'));
+            const target = document.getElementById('page-' + pageId);
+            if (target) target.classList.remove('hidden');
+
+            // Update active nav link
+            document.querySelectorAll('.nav-link').forEach(btn => {
+                btn.classList.remove('text-brand-orange');
+                btn.classList.add('text-slate-300');
+            });
+            const activeNav = document.getElementById('nav-' + pageId);
+            if (activeNav) {
+                activeNav.classList.remove('text-slate-300');
+                activeNav.classList.add('text-brand-orange');
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('mobile-menu-icon');
+            menu.classList.toggle('hidden');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-xmark');
+        }
+
+        // ==================== RENDERING CARS ====================
+        function createCarCard(car) {
+            return `
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-xl transition duration-300 overflow-hidden flex flex-col group">
+                    <div class="relative aspect-[16/10] bg-slate-100 overflow-hidden">
+                        <img src="${car.image}" alt="${car.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.src='https://placehold.co/600x375/0f172a/ffffff?text=${encodeURIComponent(car.name)}'">
+                        <span class="absolute top-3 left-3 bg-navy-900/85 backdrop-blur text-white text-[11px] font-semibold px-3 py-1 rounded-full">${car.categoryName}</span>
+                        <span class="absolute top-3 right-3 bg-white/95 text-navy-900 text-[11px] font-bold px-2.5 py-1 rounded-full shadow-sm">ปี ${car.year}</span>
+                    </div>
+                    <div class="p-5 flex-grow flex flex-col">
+                        <h3 class="text-lg font-bold text-navy-900 mb-2">${car.name}</h3>
+                        <div class="grid grid-cols-3 gap-2 text-[11px] text-slate-600 mb-4 bg-slate-50 p-2.5 rounded-xl border border-slate-100">
+                            <div class="text-center"><i class="fa-solid fa-gears text-brand-orange block mb-0.5"></i>${car.gear.split(' ')[0]}</div>
+                            <div class="text-center border-x border-slate-200"><i class="fa-solid fa-users text-brand-orange block mb-0.5"></i>${car.seats}</div>
+                            <div class="text-center"><i class="fa-solid fa-gas-pump text-brand-orange block mb-0.5"></i>${car.fuel.split(' ')[0]}</div>
+                        </div>
+                        <div class="mt-auto flex items-center justify-between pt-3 border-t border-slate-100">
+                            <div>
+                                <span class="text-xl font-bold text-brand-orange">${car.price.toLocaleString()}</span>
+                                <span class="text-xs text-slate-500"> บ./วัน</span>
+                            </div>
+                            <button onclick="openCarDetail(${car.id})" class="bg-navy-900 hover:bg-brand-orange text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl transition shadow-sm">
+                                ดูรายละเอียด / จอง
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderFeaturedCars() {
+            const container = document.getElementById('featured-cars-grid');
+            const featured = carsData.filter(c => c.featured).slice(0, 4);
+            container.innerHTML = featured.map(createCarCard).join('');
+        }
+
+        function renderAllCars(category) {
+            const container = document.getElementById('all-cars-grid');
+            const filtered = category === 'all' ? carsData : carsData.filter(c => c.category === category);
+            container.innerHTML = filtered.map(createCarCard).join('');
+        }
+
+        function filterCars(category) {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.dataset.cat === category) {
+                    btn.className = 'filter-btn active px-5 py-2.5 rounded-full text-sm font-semibold transition bg-navy-900 text-white shadow-md';
+                } else {
+                    btn.className = 'filter-btn px-5 py-2.5 rounded-full text-sm font-semibold transition bg-white text-slate-600 border border-slate-200 hover:border-brand-orange hover:text-brand-orange';
+                }
+            });
+            renderAllCars(category);
+        }
+
+        // Quick Search from Hero Banner
+        function handleQuickSearch(e) {
+            e.preventDefault();
+            const cat = document.getElementById('quick-category').value;
+            const pDate = document.getElementById('quick-pickup-date').value;
+            const rDate = document.getElementById('quick-return-date').value;
+
+            if (rDate < pDate) {
+                showToast('วันคืนรถต้องไม่ก่อนวันรับรถครับ', 'error');
+                return;
+            }
+
+            // Transfer dates to booking form
+            document.getElementById('book-pickup-date').value = pDate;
+            document.getElementById('book-return-date').value = rDate;
+
+            navigateTo('cars');
+            filterCars(cat);
+            showToast('แสดงรถว่างตามประเภทที่เลือกเรียบร้อยแล้ว', 'success');
+        }
+
+        // ==================== CAR DETAIL & AUTO CALCULATION ====================
+        function openCarDetail(carId) {
+            selectedCar = carsData.find(c => c.id === carId) || carsData[0];
+
+            document.getElementById('detail-car-img').src = selectedCar.image;
+            document.getElementById('detail-car-badge').innerText = selectedCar.categoryName;
+            document.getElementById('detail-car-name').innerText = selectedCar.name;
+            document.getElementById('detail-car-year').innerText = `รุ่นปี ${selectedCar.year} • พร้อมให้บริการ`;
+            document.getElementById('detail-car-price').innerText = selectedCar.price.toLocaleString() + ' บาท';
+            document.getElementById('detail-spec-gear').innerText = selectedCar.gear;
+            document.getElementById('detail-spec-seats').innerText = selectedCar.seats;
+            document.getElementById('detail-spec-fuel').innerText = selectedCar.fuel;
+            document.getElementById('detail-spec-engine').innerText = selectedCar.engine;
+            document.getElementById('detail-deposit-text').innerText = selectedCar.deposit.toLocaleString();
+
+            const featuresHtml = selectedCar.features.map(f => `
+                <div class="flex items-center space-x-2">
+                    <i class="fa-solid fa-circle-check text-emerald-500 text-xs"></i>
+                    <span>${f}</span>
+                </div>
+            `).join('');
+            document.getElementById('detail-features').innerHTML = featuresHtml;
+
+            navigateTo('detail');
+            calculateTotal();
+        }
+
+        function validateAndCalculate() {
+            const pInput = document.getElementById('book-pickup-date');
+            const rInput = document.getElementById('book-return-date');
+
+            if (pInput.value && rInput.value && rInput.value < pInput.value) {
+                rInput.value = pInput.value;
+                showToast('ปรับวันคืนรถให้ตรงกับวันรับรถอัตโนมัติ (ขั้นต่ำ 1 วัน)', 'info');
+            }
+            rInput.min = pInput.value;
+            calculateTotal();
+        }
+
+        function calculateTotal() {
+            const pVal = document.getElementById('book-pickup-date').value;
+            const rVal = document.getElementById('book-return-date').value;
+
+            let days = 1;
+            if (pVal && rVal) {
+                const start = new Date(pVal);
+                const end = new Date(rVal);
+                const diffTime = end - start;
+                const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+                days = diffDays > 0 ? diffDays : 1;
+            }
+
+            const carRate = selectedCar.price;
+            const carTotal = carRate * days;
+            const locationFee = parseInt(document.getElementById('book-location').value || '0', 10);
+
+            let extraPerDay = 0;
+            if (document.getElementById('opt-carseat').checked) extraPerDay += 150;
+            if (document.getElementById('opt-insurance').checked) extraPerDay += 250;
+            if (document.getElementById('opt-driver').checked) extraPerDay += 800;
+            const extrasTotal = extraPerDay * days;
+
+            const grandTotal = carTotal + locationFee + extrasTotal;
+
+            // Update DOM
+            document.getElementById('sum-days').innerText = days;
+            document.getElementById('sum-rate').innerText = carRate.toLocaleString();
+            document.getElementById('sum-car-total').innerText = carTotal.toLocaleString() + ' บ.';
+            document.getElementById('sum-location-fee').innerText = locationFee.toLocaleString() + ' บ.';
+            document.getElementById('sum-extras-total').innerText = extrasTotal.toLocaleString() + ' บ.';
+            document.getElementById('sum-deposit').innerText = selectedCar.deposit.toLocaleString() + ' บ.';
+            document.getElementById('sum-grand-total').innerText = grandTotal.toLocaleString() + ' บ.';
+
+            return { days, carTotal, locationFee, extrasTotal, grandTotal };
+        }
+
+        // ==================== BOOKING SUBMISSION & MODAL ====================
+        function handleBookingSubmit(e) {
+            e.preventDefault();
+            const calc = calculateTotal();
+            const bookingId = 'SD-' + Math.floor(100000 + Math.random() * 900000);
+            const name = document.getElementById('cust-name').value;
+            const phone = document.getElementById('cust-phone').value;
+            const lineId = document.getElementById('cust-line').value;
+            const pDate = document.getElementById('book-pickup-date').value;
+            const pTime = document.getElementById('book-pickup-time').value;
+            const rDate = document.getElementById('book-return-date').value;
+            const rTime = document.getElementById('book-return-time').value;
+            const locSelect = document.getElementById('book-location');
+            const locText = locSelect.options[locSelect.selectedIndex].dataset.label;
+
+            const extras = [];
+            if (document.getElementById('opt-carseat').checked) extras.push('คาร์ซีทเด็ก');
+            if (document.getElementById('opt-insurance').checked) extras.push('ประกันเสริมไร้ค่าเสียหายส่วนแรก');
+            if (document.getElementById('opt-driver').checked) extras.push('พนักงานขับรถ');
+
+            document.getElementById('modal-booking-id').innerText = `รหัสการจอง: ${bookingId}`;
+            document.getElementById('modal-summary-content').innerHTML = `
+                <div class="flex justify-between"><span class="text-slate-500">รถที่จอง:</span><span class="font-bold text-navy-900">${selectedCar.name}</span></div>
+                <div class="flex justify-between"><span class="text-slate-500">วันรับรถ:</span><span class="font-medium">${pDate} เวลา ${pTime} น.</span></div>
+                <div class="flex justify-between"><span class="text-slate-500">วันคืนรถ:</span><span class="font-medium">${rDate} เวลา ${rTime} น.</span></div>
+                <div class="flex justify-between"><span class="text-slate-500">จำนวนวันเช่า:</span><span class="font-bold text-navy-900">${calc.days} วัน</span></div>
+                <div class="flex justify-between"><span class="text-slate-500">สถานที่รับ-คืน:</span><span class="font-medium text-right">${locText}</span></div>
+                <div class="flex justify-between"><span class="text-slate-500">บริการเสริม:</span><span class="font-medium text-right">${extras.length ? extras.join(', ') : 'ไม่มี'}</span></div>
+                <hr class="border-slate-200 my-2">
+                <div class="flex justify-between"><span class="text-slate-500">ผู้จอง:</span><span class="font-medium">${name}</span></div>
+                <div class="flex justify-between"><span class="text-slate-500">เบอร์โทร / LINE:</span><span class="font-medium">${phone} / ${lineId}</span></div>
+                <hr class="border-slate-200 my-2">
+                <div class="flex justify-between items-baseline">
+                    <span class="font-bold text-navy-900">ยอดรวมค่าเช่าสุทธิ:</span>
+                    <span class="text-xl font-bold text-brand-orange">${calc.grandTotal.toLocaleString()} บาท</span>
+                </div>
+                <div class="flex justify-between text-xs text-slate-500">
+                    <span>เงินมัดจำ (รับคืนวันส่งรถ):</span>
+                    <span>${selectedCar.deposit.toLocaleString()} บาท</span>
+                </div>
+            `;
+
+            latestBookingText = `ใบจองรถ SiamDrive (${bookingId})\nรุ่นรถ: ${selectedCar.name}\nรับรถ: ${pDate} (${pTime})\nคืนรถ: ${rDate} (${rTime})\nจำนวน: ${calc.days} วัน\nสถานที่: ${locText}\nบริการเสริม: ${extras.length ? extras.join(', ') : 'ไม่มี'}\nผู้จอง: ${name}\nโทร: ${phone} | LINE: ${lineId}\nยอดรวมค่าเช่า: ${calc.grandTotal.toLocaleString()} บาท (มัดจำ ${selectedCar.deposit.toLocaleString()} บ.)`;
+
+            const modal = document.getElementById('booking-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeBookingModal() {
+            const modal = document.getElementById('booking-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function copyBookingText() {
+            const temp = document.createElement('textarea');
+            temp.value = latestBookingText;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+            showToast('คัดลอกรายละเอียดการจองเรียบร้อยแล้ว', 'success');
+        }
+
+        function simulateLineNotify() {
+            showToast('ส่งข้อมูลแจ้งเตือนเข้า LINE Official ของร้านเรียบร้อยแล้ว! (ระบบจำลอง)', 'success');
+            closeBookingModal();
+        }
+
+        // ==================== UTILS ====================
+        function toggleAccordion(btn) {
+            const item = btn.parentElement;
+            item.classList.toggle('active');
+        }
+
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            e.target.reset();
+            showToast('ส่งข้อความเรียบร้อยแล้ว แอดมินจะติดต่อกลับโดยเร็วที่สุดครับ', 'success');
+        }
+
+        let toastTimer;
+        function showToast(msg, type = 'success') {
+            const toast = document.getElementById('toast');
+            const icon = document.getElementById('toast-icon');
+            document.getElementById('toast-msg').innerText = msg;
+
+            icon.className = type === 'error'
+                ? 'fa-solid fa-circle-exclamation text-rose-400'
+                : type === 'info'
+                ? 'fa-solid fa-circle-info text-sky-400'
+                : 'fa-solid fa-circle-check text-emerald-400';
+
+            toast.classList.remove('hidden');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3500);
+        }
+    </script>
 </body>
 </html>
